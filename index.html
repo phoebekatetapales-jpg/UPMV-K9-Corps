@@ -96,6 +96,32 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 .faq-a p{margin:0 0 10px}.faq-a ol{margin:0 0 10px;padding-left:20px}.faq-a li{margin-bottom:6px}
 .faq-a a{border-bottom:2px solid currentColor}
 .faq-none{font-size:14px;color:#1d1d1d}
+.gal-chips button{border-color:#1d1d1d;color:#1d1d1d}
+.gal-chips button.on{background:#1d1d1d;color:#fff500}
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:16px}
+.gal-item{position:relative;margin:0;border-radius:14px;overflow:hidden;border:0;padding:0;font:inherit;text-align:left;color:inherit;background:#f4ced3}
+.gal-item.tall{grid-row:span 2}.gal-item.wide{grid-column:span 2}
+.gal-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.gal-item.has-photo{cursor:zoom-in}
+.gal-item.has-photo:hover img{transform:scale(1.05)}
+.gal-item .gal-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0.6}
+.gal-item .gal-empty .s{font-size:11px}
+.gal-item .gal-cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:4px;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(29,29,29,0.75));color:#f6f6ed}
+.gal-item .gal-cap .b{font-size:26px;line-height:0.95}
+.gal-item .gal-cap .s{font-size:10.5px;opacity:0.85}
+.gal-item:not(.has-photo) .gal-cap{background:none;color:inherit}
+.gal-item:focus-visible{outline:4px solid #2b6786;outline-offset:3px}
+.gal-none{font-size:14px;color:#1d1d1d}
+.lightbox{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;padding:24px;background:rgba(20,20,20,0.92)}
+.lightbox[hidden]{display:none}
+.lightbox figure{margin:0;max-width:min(1100px,100%);display:flex;flex-direction:column;align-items:center;gap:14px}
+.lightbox img{max-width:100%;max-height:78vh;border-radius:10px;object-fit:contain}
+.lightbox figcaption{color:#f6f6ed;font-size:14px;text-align:center}
+.lb-nav,.lb-close{flex:none;cursor:pointer;border:2px solid #f6f6ed;background:transparent;color:#f6f6ed;border-radius:50%;width:52px;height:52px;font-size:30px;line-height:1}
+.lb-close{position:absolute;top:20px;right:20px;width:44px;height:44px;font-size:18px}
+.lb-nav:hover,.lb-close:hover{background:#e33529;border-color:#e33529}
+@media (max-width:1000px){.gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}}
+@media (max-width:560px){.gal-grid{grid-auto-rows:150px;gap:10px}.gal-item .gal-empty{justify-content:flex-start;padding-top:22px}.gal-item .gal-empty .s{display:none}.gal-item .gal-cap .b{font-size:20px}.gal-item .gal-cap{padding:28px 12px 10px}.lightbox{padding:12px}.lb-nav{position:absolute;bottom:24px}.lb-prev{left:24px}.lb-next{right:24px}}
 .toast{position:fixed;left:50%;bottom:24px;z-index:10;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#1d1d1d;color:#f6f6ed;padding:14px 22px;border-radius:999px;font-size:13px;max-width:90vw;text-align:center;transition:opacity .25s,transform .25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.marquee-track,.ball,.hero-badge{animation:none}.lift{transition:none}}
@@ -144,7 +170,7 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 <header class="site-header" style="position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:18px 200px 18px 36px;background:#f3f3e9">
 <a href="#top" class="b" style="font-size:24px;line-height:0.85">UPMV<br>K9<br>Corps</a>
 <nav class="s site-nav" style="display:flex;flex-wrap:wrap;gap:40px;font-size:15.56px;line-height:1">
-<a href="#about">About</a><a href="#join">Volunteer</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#portals">Portals</a><a href="#support">Support us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+<a href="#about">About</a><a href="#join">Volunteer</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#portals">Portals</a><a href="#support">Support us</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
 </nav>
 <a href="#join" class="s join-now" style="position:absolute;top:0;right:36px;background:#e33529;color:#f6f6ed;padding:22px 26px 18px;border-radius:0 0 14px 14px;font-size:15.56px;line-height:1">Join now</a>
 </header>
@@ -245,6 +271,7 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 <figcaption><span class="b">[Dog name]</span><span class="s">[Breed] · [Role]</span></figcaption>
 </figure>
 </div>
+<div style="margin-top:48px"><a href="#gallery" class="b pill" style="background:#e33529;color:#f6f6ed">See the gallery •</a></div>
 </section>
 
 <!-- Home: programs highlights -->
@@ -555,6 +582,39 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 </div>
 </section>
 
+<!-- ===================== GALLERY (photos and captions are listed in GALLERY_PHOTOS in the script at the bottom) ===================== -->
+<section data-page="gallery" class="page" style="position:relative;background:#fff500;color:#1d1d1d;padding:112px 36px 72px">
+<svg class="paw" viewBox="0 0 100 100" width="150" height="150" aria-hidden="true" style="position:absolute;right:6%;top:96px;transform:rotate(16deg);color:#e33529;opacity:0.85"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
+<p class="s kick" style="position:relative;color:#e33529">Gallery</p>
+<h2 class="b" style="position:relative;margin:0 0 28px;font-size:clamp(80px,15vw,230px);line-height:0.78;letter-spacing:-0.02em;color:#e33529">The pack in action</h2>
+<p class="b" style="position:relative;margin:0 0 40px;max-width:900px;font-size:clamp(30px,3.2vw,46.67px);line-height:1;letter-spacing:-0.02em">Training, events and the dogs who make it happen.</p>
+<div class="faq-chips gal-chips s" role="group" aria-label="Filter photos" style="position:relative">
+<button type="button" class="on" data-cat="all" aria-pressed="true">All</button><button type="button" data-cat="Training">Training</button><button type="button" data-cat="Events">Events</button><button type="button" data-cat="Our K9s">Our K9s</button><button type="button" data-cat="Community">Community</button>
+</div>
+</section>
+
+<section data-page="gallery" class="page more" style="position:relative;background:#f3f3e9;padding:72px 36px 112px">
+<div class="gal-grid" id="galGrid"></div>
+<p class="s gal-none" hidden>No photos in this topic yet.</p>
+</section>
+
+<section data-page="gallery" class="page more cta-band">
+<svg class="paw" viewBox="0 0 100 100" width="120" height="120" aria-hidden="true" style="right:7%;top:48px;transform:rotate(20deg)"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
+<h2 class="b">Be in the next photo</h2>
+<p class="s">Join the team, or come and see us at an event.</p>
+<div class="cta-row">
+<a href="#join" class="b pill" style="background:#f6f6ed;color:#e33529;transform:rotate(-3deg)">Become a volunteer •</a>
+<a href="#events" class="b pill" style="border:2px solid #f6f6ed;color:#f6f6ed">See events •</a>
+</div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+<button type="button" class="lb-close s" aria-label="Close">✕</button>
+<button type="button" class="lb-nav lb-prev" aria-label="Previous photo">‹</button>
+<figure><img alt=""><figcaption class="s"></figcaption></figure>
+<button type="button" class="lb-nav lb-next" aria-label="Next photo">›</button>
+</div>
+
 <!-- ===================== FAQ (answers use only what the site already says; add more <details> blocks as needed) ===================== -->
 <section data-page="faq" class="page" style="position:relative;background:#afd8fb;color:#2b6786;padding:112px 36px 72px">
 <svg class="ball" viewBox="0 0 40 40" width="64" height="64" aria-hidden="true" style="position:absolute;top:72px;right:10%"><circle cx="20" cy="20" r="17" fill="#fff500" stroke="#1d1d1d" stroke-width="2"/><path d="M6 12 C 16 16, 16 26, 8 30 M34 10 C 24 15, 24 25, 33 30" fill="none" stroke="#fff" stroke-width="3"/></svg>
@@ -678,7 +738,7 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 <footer class="site-footer" style="background:#f3f0ef;border-top:1px solid #e33529;padding:56px 36px 28px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
 <p class="b" style="margin:0;font-size:clamp(64px,8vw,106.67px);line-height:0.78;letter-spacing:-0.02em">UPMV<br>K9 Corps</p>
-<div class="s" style="display:flex;flex-direction:column;gap:12px;font-size:15.56px;line-height:1"><a href="#about">About</a><a href="#join">Volunteer</a><a href="#programs">Programs</a><a href="#events">Events</a></div>
+<div class="s" style="display:flex;flex-direction:column;gap:12px;font-size:15.56px;line-height:1"><a href="#about">About</a><a href="#join">Volunteer</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#gallery">Gallery</a></div>
 <div class="s" style="display:flex;flex-direction:column;gap:12px;font-size:15.56px;line-height:1"><a href="#portals">Portals</a><a href="#donate">Donate</a><a href="#support">Sponsors</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 <p class="s" style="margin:0;max-width:260px;font-size:13.33px;color:#b0241b">[Address]<br>[Email] · [Phone]</p>
 </div>
@@ -705,8 +765,27 @@ var SOCIAL_LINKS = {
   'Instagram': ''
 };
 
+// ===== Gallery photos =====
+// Put photo files in the images/gallery folder, then list them here: file name, caption, topic.
+// Topics: 'Training', 'Events', 'Our K9s', 'Community'. Add or remove lines as you like.
+// A photo that hasn't been added yet shows a "Photo coming soon" tile.
+var GALLERY_PHOTOS = [
+  { file: 'photo-01.jpg', caption: '[Caption]', topic: 'Training' },
+  { file: 'photo-02.jpg', caption: '[Caption]', topic: 'Our K9s' },
+  { file: 'photo-03.jpg', caption: '[Caption]', topic: 'Events' },
+  { file: 'photo-04.jpg', caption: '[Caption]', topic: 'Community' },
+  { file: 'photo-05.jpg', caption: '[Caption]', topic: 'Training' },
+  { file: 'photo-06.jpg', caption: '[Caption]', topic: 'Our K9s' },
+  { file: 'photo-07.jpg', caption: '[Caption]', topic: 'Events' },
+  { file: 'photo-08.jpg', caption: '[Caption]', topic: 'Training' },
+  { file: 'photo-09.jpg', caption: '[Caption]', topic: 'Community' },
+  { file: 'photo-10.jpg', caption: '[Caption]', topic: 'Our K9s' },
+  { file: 'photo-11.jpg', caption: '[Caption]', topic: 'Events' },
+  { file: 'photo-12.jpg', caption: '[Caption]', topic: 'Community' }
+];
+
 (function(){
-  var titles={top:'Home',about:'About',join:'Volunteer',programs:'Programs',events:'Events',portals:'Portals',support:'Support us',donate:'Donate',contact:'Contact',faq:'FAQ'};
+  var titles={top:'Home',about:'About',join:'Volunteer',programs:'Programs',events:'Events',portals:'Portals',support:'Support us',donate:'Donate',contact:'Contact',faq:'FAQ',gallery:'Gallery'};
   var navFor={donate:'support'};
   var toastEl=document.querySelector('.toast'),toastTimer;
   function toast(msg){
@@ -727,6 +806,47 @@ var SOCIAL_LINKS = {
     var wrap=socials[0].parentNode;wrap.innerHTML='';
     names.forEach(function(k){var a=document.createElement('a');a.className='s social';a.href=SOCIAL_LINKS[k];a.target='_blank';a.rel='noopener';a.textContent=k+' ↗';wrap.appendChild(a);});
   } else socials.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toast('Social links coming soon.');});});
+
+  // Gallery: build tiles, topic filters and photo viewer
+  var galGrid=document.getElementById('galGrid'), lb=document.getElementById('lightbox'), lbImg=lb.querySelector('img'), lbCap=lb.querySelector('figcaption'), lbIndex=0, lbReturn=null;
+  var shapes=['tall','wide','','','','tall','wide','','tall','tall','wide','wide'], fills=['#f4ced3','#afd8fb','#fff500','#f0b5be','#2b6786','#e33529'];
+  var pawSvg='<svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>';
+  GALLERY_PHOTOS.forEach(function(p,i){
+    var fill=fills[i%fills.length], dark=fill==='#2b6786'||fill==='#e33529';
+    var el=document.createElement('button');
+    el.type='button';el.className='gal-item '+(shapes[i%shapes.length]||'');el.dataset.topic=p.topic;
+    el.style.background=fill;el.style.color=dark?'#f6f6ed':'#e33529';
+    el.setAttribute('aria-label',p.caption+' ('+p.topic+'), photo coming soon');el.tabIndex=-1;
+    el.innerHTML='<span class="gal-empty">'+pawSvg+'<span class="s">Photo coming soon</span></span><span class="gal-cap"><span class="b"></span><span class="s"></span></span>';
+    el.querySelector('.gal-cap .b').textContent=p.caption;el.querySelector('.gal-cap .s').textContent=p.topic;
+    var img=new Image();img.alt=p.caption;img.loading='lazy';
+    img.onload=function(){el.classList.add('has-photo');el.insertBefore(img,el.firstChild);el.querySelector('.gal-empty').remove();el.tabIndex=0;el.setAttribute('aria-label','Open photo: '+p.caption);};
+    img.src='images/gallery/'+p.file;
+    el.addEventListener('click',function(){if(el.classList.contains('has-photo')) openLb(el);});
+    galGrid.appendChild(el);
+  });
+  function shownPhotos(){return [].filter.call(galGrid.querySelectorAll('.gal-item.has-photo'),function(x){return !x.hidden;});}
+  function showLb(){var list=shownPhotos(),el=list[lbIndex],im=el.querySelector('img');lbImg.src=im.src;lbImg.alt=im.alt;lbCap.textContent=im.alt+' · '+el.dataset.topic+' · '+(lbIndex+1)+' of '+list.length;lb.querySelectorAll('.lb-nav').forEach(function(b){b.hidden=list.length<2;});}
+  function openLb(el){lbReturn=el;lbIndex=shownPhotos().indexOf(el);lb.hidden=false;document.body.style.overflow='hidden';showLb();lb.querySelector('.lb-close').focus();}
+  function closeLb(){lb.hidden=true;document.body.style.overflow='';if(lbReturn) lbReturn.focus();}
+  function stepLb(d){var n=shownPhotos().length;lbIndex=(lbIndex+d+n)%n;showLb();}
+  lb.querySelector('.lb-close').addEventListener('click',closeLb);
+  lb.querySelector('.lb-prev').addEventListener('click',function(){stepLb(-1);});
+  lb.querySelector('.lb-next').addEventListener('click',function(){stepLb(1);});
+  lb.addEventListener('click',function(e){if(e.target===lb) closeLb();});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden) return;
+    if(e.key==='Escape') closeLb(); else if(e.key==='ArrowLeft') stepLb(-1); else if(e.key==='ArrowRight') stepLb(1);
+    else if(e.key==='Tab'){var f=[].filter.call(lb.querySelectorAll('button'),function(b){return !b.hidden;});var i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();}
+  });
+  document.querySelectorAll('.gal-chips button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var cat=b.dataset.cat,n=0;
+      document.querySelectorAll('.gal-chips button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
+      galGrid.querySelectorAll('.gal-item').forEach(function(x){x.hidden=cat!=='all'&&x.dataset.topic!==cat;if(!x.hidden)n++;});
+      document.querySelector('.gal-none').hidden=n>0;
+    });
+  });
 
   // FAQ: search box and topic filters
   var faqSearch=document.getElementById('faqSearch'), faqCat='all';
