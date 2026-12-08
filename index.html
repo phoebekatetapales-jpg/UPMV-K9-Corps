@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bayon&display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:auto}
-.page{display:none;min-height:calc(100vh - 260px)}
+.page{display:none}
 .page.active{display:block}
 .page[data-page="top"]{min-height:0}
 nav a.active{border-bottom:2px solid #e33529;padding-bottom:4px}
@@ -35,6 +35,29 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 @keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(160deg)}}
 .hero-badge{animation:wiggle 3.5s ease-in-out infinite}
 @keyframes wiggle{0%,100%{transform:rotate(12deg)}50%{transform:rotate(6deg) scale(1.04)}}
+.more{min-height:0!important}
+.kick{margin:0 0 18px;font-size:15.56px}
+.ico{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:1100px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid4{grid-template-columns:1fr}}
+.tile{border-radius:14px;padding:32px 28px;display:flex;flex-direction:column;gap:18px}
+.tile h3{margin:0;font-size:40px;line-height:0.95;letter-spacing:-0.01em}
+.tile p{margin:0;font-size:12.22px}
+.tile .num{font-size:64px;line-height:0.8}
+.pill{display:inline-block;border-radius:166.67px;padding:18px 32px 14px;font-size:33.33px;line-height:1;letter-spacing:-0.67px}
+.cta-band{position:relative;background:#e33529;color:#f6f6ed;text-align:center;padding:120px 36px}
+.cta-band h2{position:relative;margin:0 0 24px;font-size:clamp(72px,11vw,170px);line-height:0.78;letter-spacing:-0.02em}
+.cta-band p.s{position:relative;margin:0 auto 44px;max-width:480px;font-size:15.56px}
+.cta-row{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.paw{position:absolute;opacity:0.25;color:#f6f6ed}
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px}
+.eq .tile{flex:1 1 240px;max-width:340px;align-items:center;text-align:center}
+.eq .op{font-size:96px;line-height:1}
+.ticket{display:flex;flex-wrap:wrap;align-items:stretch;background:#f6f6ed;border-radius:14px;overflow:hidden;box-shadow:rgba(176,36,27,0.15) -4px 6px 0}
+.ticket .date{flex:0 0 170px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:#e33529;color:#f6f6ed;padding:28px 16px;border-right:3px dashed #f4ced3}
+.ticket .body{flex:1 1 300px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px 32px}
 @media (prefers-reduced-motion:reduce){.marquee-track,.ball,.hero-badge{animation:none}.lift{transition:none}}
 @media (max-width:720px){
   .page.marquee{padding:16px 0 12px!important}
@@ -60,6 +83,15 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
   .page article p.b{font-size:56px!important}
   .page[data-page="programs"]>svg:first-of-type{top:20px!important;right:20px!important;width:44px;height:44px}
   .page[data-page="programs"]>svg:nth-of-type(2){display:none}
+  .tile{padding:26px 22px}
+  .tile h3{font-size:32px}
+  .eq{flex-direction:column;gap:8px}
+  .eq .tile{width:100%;max-width:none;flex:none}
+  .eq .op{font-size:56px}
+  .paw{display:none}
+  .cta-band{padding:80px 20px!important}
+  .ticket .date{flex:1 1 100%;flex-direction:row;border-right:0;border-bottom:3px dashed #f4ced3;padding:16px}
+  .ticket .body{padding:20px}
   .site-footer{padding:40px 20px 24px!important}
   .site-footer>div{gap:28px!important}
 }
@@ -216,130 +248,231 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 </div>
 </section>
 
+<!-- ===================== ABOUT ===================== -->
 <section data-page="about" class="page" style="position:relative;background:#f4ced3;padding:112px 36px">
 <div aria-hidden="true" style="position:absolute;width:900px;height:900px;border-radius:50%;background:#f3c3cb;right:-260px;top:-120px"></div>
 <div style="position:relative">
+<p class="s kick">About us</p>
 <h2 class="b" style="margin:0 0 40px;font-size:clamp(88px,20vw,326px);line-height:0.78;letter-spacing:-0.02em">Who we are</h2>
 <p class="b" style="margin:0;max-width:1080px;font-size:clamp(30px,3.2vw,46.67px);line-height:1;letter-spacing:-0.02em">UPMV K9 Corps is a volunteer organization of handlers and their dogs. We train, serve our community and stand ready when emergencies strike.</p>
 <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:56px">
-<span class="b" style="background:#f6f6ed;border-radius:999px;padding:14px 26px 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Training •</span>
-<span class="b" style="background:#f6f6ed;border-radius:999px;padding:14px 26px 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px;transform:rotate(-3deg)">Community service •</span>
-<span class="b" style="background:#f6f6ed;border-radius:999px;padding:14px 26px 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Disaster preparedness •</span>
-<span class="b" style="background:#f6f6ed;border-radius:999px;padding:14px 26px 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px;transform:rotate(2deg)">Emergency response •</span>
+<span class="b lift" style="background:#f6f6ed;border-radius:999px;padding:14px 26px 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Training •</span>
+<span class="b lift" style="background:#e33529;color:#f6f6ed;border-radius:999px;padding:14px 26px 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px;transform:rotate(-3deg)">Community service •</span>
+<span class="b lift" style="background:#afd8fb;color:#2b6786;border-radius:999px;padding:14px 26px 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Disaster preparedness •</span>
+<span class="b lift" style="background:#fff500;color:#1d1d1d;border-radius:999px;padding:14px 26px 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px;transform:rotate(2deg)">Emergency response •</span>
 </div>
 </div>
 </section>
 
-<section data-page="join" class="page" style="position:relative;background:#f4ced3;padding:112px 36px 140px">
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:64px">
-<h2 class="b" style="margin:0;font-size:clamp(80px,14vw,206px);line-height:0.78;letter-spacing:-0.02em">How to join</h2>
-<a href="#portals" class="b" style="background:#e33529;color:#f6f6ed;border-radius:166.67px;padding:18px 32px 14px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Start your application •</a>
+<section data-page="about" class="page marquee more" aria-hidden="true" style="background:#e33529;color:#f6f6ed;padding:22px 0 16px">
+<div class="marquee-track b" style="display:flex;width:max-content;font-size:clamp(36px,4vw,56px);line-height:1;white-space:nowrap">
+<span style="padding-right:32px">Train • Serve • Respond • Train • Serve • Respond • Train • Serve • Respond •</span>
+<span style="padding-right:32px">Train • Serve • Respond • Train • Serve • Respond • Train • Serve • Respond •</span>
 </div>
-<div style="display:flex;flex-wrap:wrap;gap:28px">
-<article style="flex:1 1 260px;background:#f3f0ef;border-radius:4.44px;padding:26.67px 24px 24px;box-shadow:rgba(221,198,202,0.4) -3px 4px 14px;transform:rotate(-2deg);color:#693413">
+</section>
+
+<section data-page="about" class="page more" style="position:relative;background:#f3f3e9;padding:112px 36px">
+<p class="s kick" style="text-align:center">How we work</p>
+<h2 class="b" style="margin:0 0 64px;text-align:center;font-size:clamp(64px,9vw,140px);line-height:0.78;letter-spacing:-0.02em">One team, four paws</h2>
+<div class="eq">
+<div class="tile lift" style="background:#afd8fb;color:#2b6786;transform:rotate(-2deg)">
+<svg class="ico" viewBox="0 0 48 48" style="width:72px;height:72px"><circle cx="24" cy="14" r="8"/><path d="M8 44c0-10 7-16 16-16s16 6 16 16"/></svg>
+<h3 class="b">Handler</h3><p class="s">The volunteer</p>
+</div>
+<span class="b op" aria-hidden="true">+</span>
+<div class="tile lift" style="background:#fff500;color:#1d1d1d;transform:rotate(2deg)">
+<svg class="ico" viewBox="0 0 48 48" style="width:72px;height:72px"><path d="M15 18c0-7 4-11 9-11s9 4 9 11v9c0 8-4 13-9 13s-9-5-9-13Z"/><path d="M16 11c-6 0-10 5-10 12 0 4 2 6 5 6l4-7M32 11c6 0 10 5 10 12 0 4-2 6-5 6l-4-7"/><circle cx="20" cy="22" r="1.6" fill="currentColor"/><circle cx="28" cy="22" r="1.6" fill="currentColor"/><ellipse cx="24" cy="30" rx="3" ry="2.2" fill="currentColor"/><path d="M21 35c2 1.5 4 1.5 6 0"/></svg>
+<h3 class="b">K9</h3><p class="s">Their dog</p>
+</div>
+<span class="b op" aria-hidden="true">=</span>
+<div class="tile lift" style="background:#e33529;color:#f6f6ed;transform:rotate(-1deg)">
+<svg viewBox="0 0 100 100" width="72" height="72" aria-hidden="true"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
+<h3 class="b">One team</h3><p class="s">Training side by side</p>
+</div>
+</div>
+</section>
+
+<section data-page="about" class="page more" style="position:relative;background:#afd8fb;color:#2b6786;padding:112px 36px">
+<p class="s kick">What we focus on</p>
+<h2 class="b" style="margin:0 0 56px;font-size:clamp(64px,9vw,140px);line-height:0.78;letter-spacing:-0.02em">Ready for anything</h2>
+<div class="grid4">
+<div class="tile lift" style="background:#2b6786;color:#f6f6ed"><svg class="ico" viewBox="0 0 48 48" style="color:#fff500"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg><h3 class="b">Training</h3><p class="s">Scheduled sessions with progress tracked for every member.</p></div>
+<div class="tile lift" style="background:#f6f6ed"><svg class="ico" viewBox="0 0 48 48" style="color:#e33529"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24Z"/></svg><h3 class="b">Community service</h3><p class="s" style="color:#1f4f68">Activities and drills with simple sign-up.</p></div>
+<div class="tile lift" style="background:#fff500;color:#1d1d1d"><svg class="ico" viewBox="0 0 48 48"><path d="M24 4 7 10v12c0 11 7 19 17 22 10-3 17-11 17-22V10Z"/><path d="m16 24 6 6 10-12"/></svg><h3 class="b">Disaster preparedness</h3><p class="s">Gear tracked and ready when it is needed.</p></div>
+<div class="tile lift" style="background:#e33529;color:#f6f6ed"><svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M24 14v20M14 24h20"/></svg><h3 class="b">Emergency response</h3><p class="s">Coordinated responses, logged from call-out to return.</p></div>
+</div>
+</section>
+
+<section data-page="about" class="page more cta-band">
+<svg class="paw" viewBox="0 0 100 100" width="120" height="120" aria-hidden="true" style="left:6%;top:48px;transform:rotate(-20deg)"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
+<h2 class="b">Run with us</h2>
+<p class="s">Bring your dog, train with the team and serve your community.</p>
+<div class="cta-row">
+<a href="#join" class="b pill" style="background:#f6f6ed;color:#e33529;transform:rotate(-3deg)">Become a volunteer •</a>
+<a href="#programs" class="b pill" style="border:2px solid #f6f6ed;color:#f6f6ed">See our programs •</a>
+</div>
+</section>
+
+<!-- ===================== VOLUNTEER ===================== -->
+<section data-page="join" class="page" style="position:relative;background:#f4ced3;padding:112px 36px 140px">
+<div aria-hidden="true" style="position:absolute;width:720px;height:720px;border-radius:50%;background:#f3c3cb;right:-240px;top:-200px"></div>
+<div style="position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:64px">
+<div><p class="s kick">Volunteer</p>
+<h2 class="b" style="margin:0;font-size:clamp(80px,14vw,206px);line-height:0.78;letter-spacing:-0.02em">How to join</h2></div>
+<a href="#portals" class="b pill" style="background:#e33529;color:#f6f6ed">Start your application •</a>
+</div>
+<div style="position:relative;display:flex;flex-wrap:wrap;gap:28px">
+<article class="lift" style="flex:1 1 260px;background:#f3f0ef;border-radius:4.44px;padding:26.67px 24px 24px;box-shadow:rgba(221,198,202,0.4) -3px 4px 14px;transform:rotate(-2deg);color:#693413">
 <p class="b" style="margin:0;font-size:80px;line-height:0.78">01</p>
 <h3 class="b" style="margin:12px 0 10px;font-size:clamp(40px,3.6vw,56px);line-height:0.85">Apply online</h3>
 <p class="s" style="margin:0 0 18px;font-size:12.22px">Fill in the membership application. No paper forms.</p>
-<div style="height:120px;border-radius:3.33px;background:#e6dfe7"></div>
+<div style="height:120px;border-radius:3.33px;background:#f4ced3;color:#e33529;display:flex;align-items:center;justify-content:center"><svg class="ico" viewBox="0 0 48 48" style="width:64px;height:64px"><rect x="10" y="5" width="28" height="38" rx="3"/><path d="M16 15h16M16 23h16M16 31h9"/></svg></div>
 </article>
-<article style="flex:1 1 260px;background:#f3f0ef;border-radius:4.44px;padding:26.67px 24px 24px;box-shadow:rgba(221,198,202,0.4) -3px 4px 14px;transform:rotate(1.5deg);color:#693413">
+<article class="lift" style="flex:1 1 260px;background:#f3f0ef;border-radius:4.44px;padding:26.67px 24px 24px;box-shadow:rgba(221,198,202,0.4) -3px 4px 14px;transform:rotate(1.5deg);color:#693413">
 <p class="b" style="margin:0;font-size:80px;line-height:0.78">02</p>
 <h3 class="b" style="margin:12px 0 10px;font-size:clamp(40px,3.6vw,56px);line-height:0.85">Get screened</h3>
 <p class="s" style="margin:0 0 18px;font-size:12.22px">Our team reviews your application and contacts you for the next steps.</p>
-<div style="height:120px;border-radius:3.33px;background:#e0cfe3"></div>
+<div style="height:120px;border-radius:3.33px;background:#afd8fb;color:#2b6786;display:flex;align-items:center;justify-content:center"><svg class="ico" viewBox="0 0 48 48" style="width:64px;height:64px"><circle cx="21" cy="21" r="13"/><path d="m31 31 11 11"/></svg></div>
 </article>
-<article style="flex:1 1 260px;background:#f3f0ef;border-radius:4.44px;padding:26.67px 24px 24px;box-shadow:rgba(221,198,202,0.4) -3px 4px 14px;transform:rotate(-1deg);color:#693413">
+<article class="lift" style="flex:1 1 260px;background:#f3f0ef;border-radius:4.44px;padding:26.67px 24px 24px;box-shadow:rgba(221,198,202,0.4) -3px 4px 14px;transform:rotate(-1deg);color:#693413">
 <p class="b" style="margin:0;font-size:80px;line-height:0.78">03</p>
 <h3 class="b" style="margin:12px 0 10px;font-size:clamp(40px,3.6vw,56px);line-height:0.85">Train together</h3>
 <p class="s" style="margin:0 0 18px;font-size:12.22px">Join sessions with your K9 and track your progress in the portal.</p>
-<div style="height:120px;border-radius:3.33px;background:#dbc0e1"></div>
+<div style="height:120px;border-radius:3.33px;background:#fff500;color:#1d1d1d;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 100 100" width="60" height="60" aria-hidden="true"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg></div>
 </article>
-<article style="flex:1 1 260px;background:#f3f0ef;border-radius:4.44px;padding:26.67px 24px 24px;box-shadow:rgba(221,198,202,0.4) -3px 4px 14px;transform:rotate(2deg);color:#693413">
+<article class="lift" style="flex:1 1 260px;background:#f3f0ef;border-radius:4.44px;padding:26.67px 24px 24px;box-shadow:rgba(221,198,202,0.4) -3px 4px 14px;transform:rotate(2deg);color:#693413">
 <p class="b" style="margin:0;font-size:80px;line-height:0.78">04</p>
 <h3 class="b" style="margin:12px 0 10px;font-size:clamp(40px,3.6vw,56px);line-height:0.85">Certify &amp; serve</h3>
 <p class="s" style="margin:0 0 18px;font-size:12.22px">Earn your certification and get ready for deployment.</p>
-<div style="height:120px;border-radius:3.33px;background:#d8b3df"></div>
+<div style="height:120px;border-radius:3.33px;background:#e33529;color:#f6f6ed;display:flex;align-items:center;justify-content:center"><svg class="ico" viewBox="0 0 48 48" style="width:64px;height:64px"><circle cx="24" cy="18" r="12"/><path d="m17 28-4 16 11-6 11 6-4-16"/></svg></div>
 </article>
 </div>
 </section>
 
+<section data-page="join" class="page marquee more" aria-hidden="true" style="background:#2b6786;color:#f6f6ed;padding:22px 0 16px">
+<div class="marquee-track b" style="display:flex;width:max-content;font-size:clamp(36px,4vw,56px);line-height:1;white-space:nowrap">
+<span style="padding-right:32px">Apply • Get screened • Train together • Certify &amp; serve • Apply • Get screened • Train together • Certify &amp; serve •</span>
+<span style="padding-right:32px">Apply • Get screened • Train together • Certify &amp; serve • Apply • Get screened • Train together • Certify &amp; serve •</span>
+</div>
+</section>
+
+<section data-page="join" class="page more" style="position:relative;background:#f3f3e9;padding:112px 36px">
+<p class="s kick">Why volunteer</p>
+<h2 class="b" style="margin:0 0 56px;font-size:clamp(64px,9vw,140px);line-height:0.78;letter-spacing:-0.02em">Why join the pack</h2>
+<div class="grid3">
+<div class="tile lift" style="background:#e33529;color:#f6f6ed;transform:rotate(-1.5deg)"><svg class="ico" viewBox="0 0 48 48"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24Z"/></svg><h3 class="b">Serve your community</h3><p class="s">Take part in community activities, demos and drills.</p></div>
+<div class="tile lift" style="background:#afd8fb;color:#2b6786;transform:rotate(1deg)"><svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg><h3 class="b">Train with your dog</h3><p class="s">Join scheduled sessions and track your progress in the portal.</p></div>
+<div class="tile lift" style="background:#fff500;color:#1d1d1d;transform:rotate(-0.5deg)"><svg class="ico" viewBox="0 0 48 48"><path d="M24 4 7 10v12c0 11 7 19 17 22 10-3 17-11 17-22V10Z"/><path d="m16 24 6 6 10-12"/></svg><h3 class="b">Be ready when it counts</h3><p class="s">Earn your certification and stand ready for deployment.</p></div>
+</div>
+</section>
+
+<section data-page="join" class="page more cta-band">
+<svg class="paw" viewBox="0 0 100 100" width="110" height="110" aria-hidden="true" style="right:7%;top:56px;transform:rotate(18deg)"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
+<h2 class="b">Ready? Let's go</h2>
+<p class="s">Apply online. No paper forms.</p>
+<div class="cta-row">
+<a href="#portals" class="b pill" style="background:#f6f6ed;color:#e33529;transform:rotate(-3deg)">Start your application •</a>
+<a href="#events" class="b pill" style="border:2px solid #f6f6ed;color:#f6f6ed">Come to an orientation •</a>
+</div>
+</section>
+
+<!-- ===================== PROGRAMS ===================== -->
 <section data-page="programs" class="page" style="position:relative;background:#afd8fb;padding:112px 36px;color:#2b6786">
-<svg viewBox="0 0 40 40" width="64" height="64" aria-hidden="true" style="position:absolute;top:60px;right:12%"><circle cx="20" cy="20" r="17" fill="#fff500" stroke="#1d1d1d" stroke-width="2"/><path d="M6 12 C 16 16, 16 26, 8 30 M34 10 C 24 15, 24 25, 33 30" fill="none" stroke="#fff" stroke-width="3"/></svg>
-<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" style="position:absolute;top:220px;right:30%;transform:rotate(30deg)"><circle cx="20" cy="20" r="17" fill="#fff500" stroke="#1d1d1d" stroke-width="2"/><path d="M6 12 C 16 16, 16 26, 8 30 M34 10 C 24 15, 24 25, 33 30" fill="none" stroke="#fff" stroke-width="3"/></svg>
+<svg class="ball" viewBox="0 0 40 40" width="64" height="64" aria-hidden="true" style="position:absolute;top:60px;right:12%"><circle cx="20" cy="20" r="17" fill="#fff500" stroke="#1d1d1d" stroke-width="2"/><path d="M6 12 C 16 16, 16 26, 8 30 M34 10 C 24 15, 24 25, 33 30" fill="none" stroke="#fff" stroke-width="3"/></svg>
+<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" style="position:absolute;top:330px;right:8%;transform:rotate(30deg)"><circle cx="20" cy="20" r="17" fill="#fff500" stroke="#1d1d1d" stroke-width="2"/><path d="M6 12 C 16 16, 16 26, 8 30 M34 10 C 24 15, 24 25, 33 30" fill="none" stroke="#fff" stroke-width="3"/></svg>
+<p class="s kick" style="position:relative">Programs</p>
 <h2 class="b" style="position:relative;margin:0 0 20px;font-size:clamp(80px,17vw,262px);line-height:0.78;letter-spacing:-0.02em">What we do</h2>
 <p class="s" style="position:relative;margin:0 0 56px;max-width:520px;font-size:15.56px;color:#1f4f68">From the first application to the next deployment, every part of the Corps runs on one platform.</p>
-<div style="position:relative;display:flex;flex-wrap:wrap;gap:16px">
-<div style="flex:1 1 240px;background:#f6f6ed;border-radius:11.11px;padding:32px 24px">
-<p class="s" style="margin:0 0 14px;font-size:11px">01</p>
-<h3 class="b" style="margin:0 0 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Membership &amp; screening</h3>
-<p class="s" style="margin:0;font-size:12.22px;color:#1f4f68">Apply online and move through review step by step.</p>
-</div>
-<div style="flex:1 1 240px;background:#f6f6ed;border-radius:11.11px;padding:32px 24px">
-<p class="s" style="margin:0 0 14px;font-size:11px">02</p>
-<h3 class="b" style="margin:0 0 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Training</h3>
-<p class="s" style="margin:0;font-size:12.22px;color:#1f4f68">Scheduled sessions with progress tracked for every member.</p>
-</div>
-<div style="flex:1 1 240px;background:#f6f6ed;border-radius:11.11px;padding:32px 24px">
-<p class="s" style="margin:0 0 14px;font-size:11px">03</p>
-<h3 class="b" style="margin:0 0 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">K9 care</h3>
-<p class="s" style="margin:0;font-size:12.22px;color:#1f4f68">Profiles, vet visits and health history for each dog.</p>
-</div>
-<div style="flex:1 1 240px;background:#f6f6ed;border-radius:11.11px;padding:32px 24px">
-<p class="s" style="margin:0 0 14px;font-size:11px">04</p>
-<h3 class="b" style="margin:0 0 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Certifications</h3>
-<p class="s" style="margin:0;font-size:12.22px;color:#1f4f68">See what is current and what is due to renew.</p>
-</div>
-<div style="flex:1 1 240px;background:#f6f6ed;border-radius:11.11px;padding:32px 24px">
-<p class="s" style="margin:0 0 14px;font-size:11px">05</p>
-<h3 class="b" style="margin:0 0 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Readiness</h3>
-<p class="s" style="margin:0;font-size:12.22px;color:#1f4f68">Know which teams are ready to deploy.</p>
-</div>
-<div style="flex:1 1 240px;background:#f6f6ed;border-radius:11.11px;padding:32px 24px">
-<p class="s" style="margin:0 0 14px;font-size:11px">06</p>
-<h3 class="b" style="margin:0 0 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Incidents &amp; deployment</h3>
-<p class="s" style="margin:0;font-size:12.22px;color:#1f4f68">Coordinated responses, logged from call-out to return.</p>
-</div>
-<div style="flex:1 1 240px;background:#f6f6ed;border-radius:11.11px;padding:32px 24px">
-<p class="s" style="margin:0 0 14px;font-size:11px">07</p>
-<h3 class="b" style="margin:0 0 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Community events</h3>
-<p class="s" style="margin:0;font-size:12.22px;color:#1f4f68">Activities and drills with simple sign-up.</p>
-</div>
-<div style="flex:1 1 240px;background:#f6f6ed;border-radius:11.11px;padding:32px 24px">
-<p class="s" style="margin:0 0 14px;font-size:11px">08</p>
-<h3 class="b" style="margin:0 0 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Equipment</h3>
-<p class="s" style="margin:0;font-size:12.22px;color:#1f4f68">Gear tracked and ready when it is needed.</p>
-</div>
+<div class="grid4" style="position:relative">
+<div class="tile lift" style="background:#2b6786;color:#f6f6ed"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="b num" style="color:#fff500">01</span><svg class="ico" viewBox="0 0 48 48"><rect x="10" y="5" width="28" height="38" rx="3"/><path d="M16 15h16M16 23h16M16 31h9"/></svg></div><h3 class="b">Membership &amp; screening</h3><p class="s">Apply online and move through review step by step.</p></div>
+<div class="tile lift" style="background:#f6f6ed"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="b num" style="color:#e33529">02</span><svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg></div><h3 class="b">Training</h3><p class="s" style="color:#1f4f68">Scheduled sessions with progress tracked for every member.</p></div>
+<div class="tile lift" style="background:#fff500;color:#1d1d1d"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="b num" style="color:#2b6786">03</span><svg class="ico" viewBox="0 0 48 48"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24Z"/></svg></div><h3 class="b">K9 care</h3><p class="s">Profiles, vet visits and health history for each dog.</p></div>
+<div class="tile lift" style="background:#e33529;color:#f6f6ed"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="b num" style="color:#f4ced3">04</span><svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="18" r="12"/><path d="m17 28-4 16 11-6 11 6-4-16"/></svg></div><h3 class="b">Certifications</h3><p class="s">See what is current and what is due to renew.</p></div>
+<div class="tile lift" style="background:#f6f6ed"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="b num" style="color:#e33529">05</span><svg class="ico" viewBox="0 0 48 48"><path d="M24 4 7 10v12c0 11 7 19 17 22 10-3 17-11 17-22V10Z"/><path d="m16 24 6 6 10-12"/></svg></div><h3 class="b">Readiness</h3><p class="s" style="color:#1f4f68">Know which teams are ready to deploy.</p></div>
+<div class="tile lift" style="background:#e33529;color:#f6f6ed"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="b num" style="color:#f4ced3">06</span><svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M24 14v20M14 24h20"/></svg></div><h3 class="b">Incidents &amp; deployment</h3><p class="s">Coordinated responses, logged from call-out to return.</p></div>
+<div class="tile lift" style="background:#2b6786;color:#f6f6ed"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="b num" style="color:#fff500">07</span><svg class="ico" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 19h36M16 5v8M32 5v8"/></svg></div><h3 class="b">Community events</h3><p class="s">Activities and drills with simple sign-up.</p></div>
+<div class="tile lift" style="background:#fff500;color:#1d1d1d"><div style="display:flex;justify-content:space-between;align-items:flex-start"><span class="b num" style="color:#2b6786">08</span><svg class="ico" viewBox="0 0 48 48"><rect x="6" y="16" width="36" height="26" rx="3"/><path d="M17 16v-5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M6 27h36"/></svg></div><h3 class="b">Equipment</h3><p class="s">Gear tracked and ready when it is needed.</p></div>
 </div>
 </section>
 
+<section data-page="programs" class="page more cta-band" style="background:#2b6786">
+<svg class="paw" viewBox="0 0 100 100" width="110" height="110" aria-hidden="true" style="left:7%;top:56px;transform:rotate(-18deg)"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
+<h2 class="b">All in one place</h2>
+<p class="s">Every part of the Corps runs on one platform.</p>
+<div class="cta-row">
+<a href="#portals" class="b pill" style="background:#fff500;color:#1d1d1d;transform:rotate(-3deg)">Sign in to your portal •</a>
+<a href="#join" class="b pill" style="border:2px solid #f6f6ed;color:#f6f6ed">New here? Join •</a>
+</div>
+</section>
+
+<!-- ===================== PORTALS ===================== -->
 <section data-page="portals" class="page" style="position:relative;background:#afd8fb;padding:112px 36px;color:#2b6786">
-<h2 class="b" style="margin:0 0 48px;font-size:clamp(64px,8vw,106.67px);line-height:0.78;letter-spacing:-0.02em">Sign in to your portal</h2>
-<div style="display:flex;flex-wrap:wrap;gap:16px">
-<a href="#portals" style="flex:1 1 280px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;background:#2b6786;color:#f6f6ed;border-radius:11.11px;padding:40px 32px"><span class="b" style="font-size:46.67px;line-height:1">Volunteers</span><span class="s" style="font-size:13.33px">Training, events, deployment status →</span></a>
-<a href="#portals" style="flex:1 1 280px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;background:#2b6786;color:#f6f6ed;border-radius:11.11px;padding:40px 32px"><span class="b" style="font-size:46.67px;line-height:1">K9 handlers</span><span class="s" style="font-size:13.33px">K9 profiles, health records, certifications →</span></a>
-<a href="#portals" style="flex:1 1 280px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;background:#2b6786;color:#f6f6ed;border-radius:11.11px;padding:40px 32px"><span class="b" style="font-size:46.67px;line-height:1">Administrators</span><span class="s" style="font-size:13.33px">Screening, resources, partners, reports →</span></a>
+<svg class="ball" viewBox="0 0 40 40" width="64" height="64" aria-hidden="true" style="position:absolute;top:60px;right:10%"><circle cx="20" cy="20" r="17" fill="#fff500" stroke="#1d1d1d" stroke-width="2"/><path d="M6 12 C 16 16, 16 26, 8 30 M34 10 C 24 15, 24 25, 33 30" fill="none" stroke="#fff" stroke-width="3"/></svg>
+<p class="s kick" style="position:relative">Portals</p>
+<h2 class="b" style="position:relative;margin:0 0 20px;font-size:clamp(64px,10vw,160px);line-height:0.78;letter-spacing:-0.02em">Sign in to your portal</h2>
+<p class="s" style="position:relative;margin:0 0 56px;max-width:520px;font-size:15.56px;color:#1f4f68">Choose your portal to get started.</p>
+<div class="grid3" style="position:relative">
+<a href="#portals" class="tile lift" style="justify-content:space-between;gap:40px;min-height:280px;background:#2b6786;color:#f6f6ed;transform:rotate(-1.5deg)"><span style="display:flex;justify-content:center;align-items:center;width:84px;height:84px;border-radius:50%;background:#fff500;color:#1d1d1d"><svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="14" r="8"/><path d="M8 44c0-10 7-16 16-16s16 6 16 16"/></svg></span><span><span class="b" style="display:block;font-size:56px;line-height:0.9;margin-bottom:12px">Volunteers</span><span class="s" style="font-size:13.33px">Training, events, deployment status →</span></span></a>
+<a href="#portals" class="tile lift" style="justify-content:space-between;gap:40px;min-height:280px;background:#e33529;color:#f6f6ed;transform:rotate(1deg)"><span style="display:flex;justify-content:center;align-items:center;width:84px;height:84px;border-radius:50%;background:#f6f6ed;color:#e33529"><svg viewBox="0 0 100 100" width="46" height="46" aria-hidden="true"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg></span><span><span class="b" style="display:block;font-size:56px;line-height:0.9;margin-bottom:12px">K9 handlers</span><span class="s" style="font-size:13.33px">K9 profiles, health records, certifications →</span></span></a>
+<a href="#portals" class="tile lift" style="justify-content:space-between;gap:40px;min-height:280px;background:#f6f6ed;color:#2b6786;transform:rotate(-0.5deg)"><span style="display:flex;justify-content:center;align-items:center;width:84px;height:84px;border-radius:50%;background:#2b6786;color:#f6f6ed"><svg class="ico" viewBox="0 0 48 48"><rect x="10" y="7" width="28" height="36" rx="3"/><path d="M18 4h12v6H18zM16 21h16M16 29h16M16 37h9"/></svg></span><span><span class="b" style="display:block;font-size:56px;line-height:0.9;margin-bottom:12px">Administrators</span><span class="s" style="font-size:13.33px">Screening, resources, partners, reports →</span></span></a>
 </div>
 </section>
 
+<section data-page="portals" class="page more" style="position:relative;background:#f4ced3;padding:80px 36px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px">
+<h2 class="b" style="margin:0;font-size:clamp(56px,7vw,110px);line-height:0.8;letter-spacing:-0.02em">New to the Corps?</h2>
+<a href="#join" class="b pill lift" style="background:#e33529;color:#f6f6ed;transform:rotate(-3deg)">Become a volunteer •</a>
+</div>
+</section>
+
+<!-- ===================== EVENTS ===================== -->
 <section data-page="events" class="page" style="position:relative;background:#f4ced3;padding:112px 36px">
 <div aria-hidden="true" style="position:absolute;width:720px;height:720px;border-radius:50%;background:#f3c3cb;left:-220px;top:-160px"></div>
 <div style="position:relative">
-<h2 class="b" style="margin:0 0 48px;font-size:clamp(80px,14vw,206px);line-height:0.78;letter-spacing:-0.02em">Upcoming events</h2>
-<div style="display:flex;flex-direction:column;border-top:1px solid #e33529">
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid #e33529"><span class="s" style="flex:0 0 160px;font-size:15.56px">[Date]</span><span class="b" style="flex:1 1 300px;font-size:46.67px;line-height:1">Community K9 demo day</span><a href="#events" class="b" style="background:#e33529;color:#f6f6ed;border-radius:166.67px;padding:12px 24px 8px;font-size:26px;line-height:1">Register •</a></div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid #e33529"><span class="s" style="flex:0 0 160px;font-size:15.56px">[Date]</span><span class="b" style="flex:1 1 300px;font-size:46.67px;line-height:1">Disaster preparedness drill</span><a href="#events" class="b" style="background:#e33529;color:#f6f6ed;border-radius:166.67px;padding:12px 24px 8px;font-size:26px;line-height:1">Register •</a></div>
-<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;border-bottom:1px solid #e33529"><span class="s" style="flex:0 0 160px;font-size:15.56px">[Date]</span><span class="b" style="flex:1 1 300px;font-size:46.67px;line-height:1">New volunteer orientation</span><a href="#events" class="b" style="background:#e33529;color:#f6f6ed;border-radius:166.67px;padding:12px 24px 8px;font-size:26px;line-height:1">Register •</a></div>
+<p class="s kick">Events</p>
+<h2 class="b" style="margin:0 0 56px;font-size:clamp(80px,14vw,206px);line-height:0.78;letter-spacing:-0.02em">Upcoming events</h2>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="ticket lift" style="transform:rotate(-0.6deg)"><div class="date"><svg class="ico" viewBox="0 0 48 48" style="width:36px;height:36px"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 19h36M16 5v8M32 5v8"/></svg><span class="b" style="font-size:34px;line-height:1">[Date]</span></div><div class="body"><div><span class="s" style="display:inline-block;background:#fff500;color:#1d1d1d;border-radius:999px;padding:6px 12px 5px;font-size:11px;margin-bottom:12px">Demo</span><span class="b" style="display:block;font-size:46.67px;line-height:1">Community K9 demo day</span></div><a href="#events" class="b pill" style="background:#e33529;color:#f6f6ed;padding:12px 24px 8px;font-size:26px">Register •</a></div></div>
+<div class="ticket lift" style="transform:rotate(0.4deg)"><div class="date" style="background:#2b6786"><svg class="ico" viewBox="0 0 48 48" style="width:36px;height:36px"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 19h36M16 5v8M32 5v8"/></svg><span class="b" style="font-size:34px;line-height:1">[Date]</span></div><div class="body"><div><span class="s" style="display:inline-block;background:#afd8fb;color:#2b6786;border-radius:999px;padding:6px 12px 5px;font-size:11px;margin-bottom:12px">Drill</span><span class="b" style="display:block;font-size:46.67px;line-height:1">Disaster preparedness drill</span></div><a href="#events" class="b pill" style="background:#e33529;color:#f6f6ed;padding:12px 24px 8px;font-size:26px">Register •</a></div></div>
+<div class="ticket lift" style="transform:rotate(-0.3deg)"><div class="date" style="background:#693413"><svg class="ico" viewBox="0 0 48 48" style="width:36px;height:36px"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 19h36M16 5v8M32 5v8"/></svg><span class="b" style="font-size:34px;line-height:1">[Date]</span></div><div class="body"><div><span class="s" style="display:inline-block;background:#f4ced3;color:#e33529;border-radius:999px;padding:6px 12px 5px;font-size:11px;margin-bottom:12px">Orientation</span><span class="b" style="display:block;font-size:46.67px;line-height:1">New volunteer orientation</span></div><a href="#events" class="b pill" style="background:#e33529;color:#f6f6ed;padding:12px 24px 8px;font-size:26px">Register •</a></div></div>
 </div>
 </div>
 </section>
 
+<section data-page="events" class="page marquee more" aria-hidden="true" style="background:#fff500;color:#1d1d1d;padding:22px 0 16px">
+<div class="marquee-track b" style="display:flex;width:max-content;font-size:clamp(36px,4vw,56px);line-height:1;white-space:nowrap">
+<span style="padding-right:32px">Demo days • Drills • Orientations • Community activities • Demo days • Drills • Orientations • Community activities •</span>
+<span style="padding-right:32px">Demo days • Drills • Orientations • Community activities • Demo days • Drills • Orientations • Community activities •</span>
+</div>
+</section>
+
+<section data-page="events" class="page more cta-band">
+<svg class="paw" viewBox="0 0 100 100" width="120" height="120" aria-hidden="true" style="left:6%;top:48px;transform:rotate(-20deg)"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
+<h2 class="b">See you there</h2>
+<p class="s">Come and meet the teams, or join us as a volunteer.</p>
+<div class="cta-row">
+<a href="#join" class="b pill" style="background:#f6f6ed;color:#e33529;transform:rotate(-3deg)">Become a volunteer •</a>
+<a href="#support" class="b pill" style="border:2px solid #f6f6ed;color:#f6f6ed">Support us •</a>
+</div>
+</section>
+
+<!-- ===================== SUPPORT ===================== -->
 <section data-page="support" class="page" style="position:relative;background:#f3f3e9;padding:112px 36px">
-<h2 class="b" style="margin:0 0 32px;font-size:clamp(80px,17vw,262px);line-height:0.78;letter-spacing:-0.02em">Back the pack</h2>
-<p class="b" style="margin:0 0 48px;max-width:1000px;font-size:clamp(30px,3.2vw,46.67px);line-height:1;letter-spacing:-0.02em">Partners, donors and sponsors keep our dogs trained, our gear ready and our volunteers in the field.</p>
-<div style="display:flex;flex-wrap:wrap;gap:14px">
-<a href="#support" class="b" style="background:#e33529;color:#f6f6ed;border-radius:166.67px;padding:18px 32px 14px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Donate •</a>
-<a href="#support" class="b" style="background:#f0b5be;border-radius:166.67px;padding:18px 32px 14px;font-size:33.33px;line-height:1;letter-spacing:-0.67px;transform:rotate(-4deg)">Become a sponsor •</a>
-<a href="#support" class="b" style="border:2px solid #e33529;border-radius:166.67px;padding:16px 30px 12px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Partner with us •</a>
+<svg viewBox="0 0 100 100" width="160" height="160" aria-hidden="true" style="position:absolute;right:5%;top:360px;transform:rotate(16deg);color:#f0b5be"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
+<p class="s kick" style="position:relative">Support us</p>
+<h2 class="b" style="position:relative;margin:0 0 32px;font-size:clamp(80px,17vw,262px);line-height:0.78;letter-spacing:-0.02em">Back the pack</h2>
+<p class="b" style="position:relative;margin:0 0 64px;max-width:1000px;font-size:clamp(30px,3.2vw,46.67px);line-height:1;letter-spacing:-0.02em">Partners, donors and sponsors keep our dogs trained, our gear ready and our volunteers in the field.</p>
+<div class="grid3" style="position:relative">
+<a href="#support" class="tile lift" style="justify-content:space-between;gap:40px;min-height:300px;background:#e33529;color:#f6f6ed;transform:rotate(-1.5deg)"><svg class="ico" viewBox="0 0 48 48" style="width:64px;height:64px"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24Z"/></svg><span><span class="b" style="display:block;font-size:64px;line-height:0.85;margin-bottom:12px">Donate</span><span class="s" style="font-size:13.33px">Help keep our dogs trained →</span></span></a>
+<a href="#support" class="tile lift" style="justify-content:space-between;gap:40px;min-height:300px;background:#fff500;color:#1d1d1d;transform:rotate(1deg)"><svg class="ico" viewBox="0 0 48 48" style="width:64px;height:64px"><path d="m24 5 5.6 12.3 13.4 1.4-10 9 2.8 13.3L24 34.3 12.2 41l2.8-13.3-10-9 13.4-1.4Z"/></svg><span><span class="b" style="display:block;font-size:64px;line-height:0.85;margin-bottom:12px">Become a sponsor</span><span class="s" style="font-size:13.33px">Help keep our gear ready →</span></span></a>
+<a href="#support" class="tile lift" style="justify-content:space-between;gap:40px;min-height:300px;background:#2b6786;color:#f6f6ed;transform:rotate(-0.5deg)"><svg class="ico" viewBox="0 0 48 48" style="width:64px;height:64px"><circle cx="17" cy="24" r="11"/><circle cx="31" cy="24" r="11"/></svg><span><span class="b" style="display:block;font-size:64px;line-height:0.85;margin-bottom:12px">Partner with us</span><span class="s" style="font-size:13.33px">Help keep our volunteers in the field →</span></span></a>
+</div>
+</section>
+
+<section data-page="support" class="page marquee more" aria-hidden="true" style="background:#e33529;color:#f6f6ed;padding:22px 0 16px">
+<div class="marquee-track b" style="display:flex;width:max-content;font-size:clamp(36px,4vw,56px);line-height:1;white-space:nowrap">
+<span style="padding-right:32px">Thank you to our donors • sponsors • partners • Thank you to our donors • sponsors • partners •</span>
+<span style="padding-right:32px">Thank you to our donors • sponsors • partners • Thank you to our donors • sponsors • partners •</span>
 </div>
 </section>
 
