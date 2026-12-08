@@ -63,6 +63,18 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 .pay-row .val{font-size:30px;line-height:1;overflow-wrap:anywhere}
 .copy{cursor:pointer;background:transparent;color:inherit;border:2px solid currentColor;border-radius:999px;padding:8px 14px 7px;font-size:11px}
 .copy:hover{background:rgba(255,255,255,0.25)}
+.contact-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start}
+.cform{gap:16px}
+.cform h3{margin:0}
+.cform label{display:flex;flex-direction:column;gap:6px;font-size:11px;color:#555}
+.cform input,.cform select,.cform textarea{font:inherit;font-family:'Helvetica Neue',Arial,sans-serif;text-transform:none;font-size:15px;font-weight:400;color:#1d1d1d;padding:12px 14px;border:1px solid rgba(29,29,29,0.25);border-radius:10px;background:#fff}
+.cform textarea{resize:vertical}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:3px solid #afd8fb;border-color:#2b6786}
+.cform [aria-invalid="true"]{border-color:#e33529}
+.cform-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cform-err{margin:0;font-size:12px;color:#b0241b;min-height:1em}
+.social{display:inline-block;border:2px solid #1d1d1d;color:#1d1d1d;border-radius:999px;padding:8px 14px 7px;font-size:12px}
+@media (max-width:900px){.contact-grid,.cform-row{grid-template-columns:1fr}}
 .toast{position:fixed;left:50%;bottom:24px;z-index:10;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#1d1d1d;color:#f6f6ed;padding:14px 22px;border-radius:999px;font-size:13px;max-width:90vw;text-align:center;transition:opacity .25s,transform .25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.marquee-track,.ball,.hero-badge{animation:none}.lift{transition:none}}
@@ -97,6 +109,7 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
   .eq .op{font-size:56px}
   .paw{display:none}
   .cta-band{padding:80px 20px!important}
+  .page button.b.pill{font-size:24px;padding:12px 20px 9px}
   .ticket .date{flex:1 1 100%;flex-direction:row;border-right:0;border-bottom:3px dashed #f4ced3;padding:16px}
   .ticket .body{padding:20px}
   .site-footer{padding:40px 20px 24px!important}
@@ -110,7 +123,7 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 <header class="site-header" style="position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:18px 200px 18px 36px;background:#f3f3e9">
 <a href="#top" class="b" style="font-size:24px;line-height:0.85">UPMV<br>K9<br>Corps</a>
 <nav class="s site-nav" style="display:flex;flex-wrap:wrap;gap:40px;font-size:15.56px;line-height:1">
-<a href="#about">About</a><a href="#join">Volunteer</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#portals">Portals</a><a href="#support">Support us</a>
+<a href="#about">About</a><a href="#join">Volunteer</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#portals">Portals</a><a href="#support">Support us</a><a href="#contact">Contact</a>
 </nav>
 <a href="#join" class="s join-now" style="position:absolute;top:0;right:36px;background:#e33529;color:#f6f6ed;padding:22px 26px 18px;border-radius:0 0 14px 14px;font-size:15.56px;line-height:1">Join now</a>
 </header>
@@ -521,13 +534,66 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 </div>
 </section>
 
+<!-- ===================== CONTACT (set CONTACT_EMAIL in the script at the bottom; replace [placeholders]) ===================== -->
+<section data-page="contact" class="page" style="position:relative;background:#f4ced3;padding:112px 36px">
+<div aria-hidden="true" style="position:absolute;width:760px;height:760px;border-radius:50%;background:#f3c3cb;right:-260px;top:-220px"></div>
+<div style="position:relative">
+<p class="s kick">Contact</p>
+<h2 class="b" style="margin:0 0 28px;font-size:clamp(80px,15vw,230px);line-height:0.78;letter-spacing:-0.02em">Get in touch</h2>
+<p class="b" style="margin:0 0 56px;max-width:900px;font-size:clamp(30px,3.2vw,46.67px);line-height:1;letter-spacing:-0.02em">Questions about volunteering, events or supporting the pack? Send us a message.</p>
+<div class="contact-grid">
+<form class="cform tile" id="contactForm" novalidate style="background:#f6f6ed;color:#1d1d1d">
+<h3 class="b" style="color:#e33529">Send a message</h3>
+<div class="cform-row">
+<label class="s">Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+<label class="s">Your email<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+</div>
+<label class="s">Topic<select name="topic">
+<option>General question</option><option>Volunteering</option><option>Events</option><option>Donations and sponsorship</option><option>Partnerships</option><option>Media</option>
+</select></label>
+<label class="s">Message<textarea name="message" rows="6" required maxlength="2000"></textarea></label>
+<p class="s cform-err" role="alert"></p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px">
+<button type="submit" class="b pill" style="background:#e33529;color:#f6f6ed;border:0;cursor:pointer">Send •</button>
+<span class="s" style="font-size:11px;color:#555;max-width:300px">Opens your email app with your message ready to send.</span>
+</div>
+</form>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div class="tile" style="background:#e33529;color:#f6f6ed;transform:rotate(1deg)">
+<div class="pay-row" style="border-top:0;padding-top:0"><span class="s lbl">Email</span><span class="b val contact-email">[Email]</span><button type="button" class="copy s">Copy</button></div>
+<div class="pay-row"><span class="s lbl">Phone</span><span class="b val">[Phone]</span><button type="button" class="copy s">Copy</button></div>
+</div>
+<div class="tile" style="background:#2b6786;color:#f6f6ed;transform:rotate(-1deg)">
+<div style="display:flex;gap:14px;align-items:flex-start"><svg class="ico" viewBox="0 0 48 48" style="width:40px;height:40px"><path d="M24 44S9 29 9 19a15 15 0 0 1 30 0c0 10-15 25-15 25Z"/><circle cx="24" cy="19" r="5"/></svg>
+<div><span class="s" style="display:block;font-size:11px;opacity:0.8;margin-bottom:6px">Address</span><span class="b" style="font-size:30px;line-height:1">[Address]</span></div></div>
+</div>
+<div class="tile" style="background:#fff500;color:#1d1d1d;transform:rotate(0.5deg)">
+<span class="s" style="font-size:11px">Follow us</span>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a href="#contact" class="s social" data-social>[Facebook]</a><a href="#contact" class="s social" data-social>[Instagram]</a></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section data-page="contact" class="page more" style="position:relative;background:#f3f3e9;padding:96px 36px">
+<p class="s kick">Looking for something else?</p>
+<h2 class="b" style="margin:0 0 48px;font-size:clamp(56px,7vw,110px);line-height:0.8;letter-spacing:-0.02em">Quick links</h2>
+<div class="grid4">
+<a href="#join" class="tile lift" style="background:#e33529;color:#f6f6ed"><svg class="ico" viewBox="0 0 48 48"><circle cx="24" cy="14" r="8"/><path d="M8 44c0-10 7-16 16-16s16 6 16 16"/></svg><h3 class="b">Volunteer</h3><p class="s">How to join →</p></a>
+<a href="#events" class="tile lift" style="background:#afd8fb;color:#2b6786"><svg class="ico" viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 19h36M16 5v8M32 5v8"/></svg><h3 class="b">Events</h3><p class="s">Upcoming events →</p></a>
+<a href="#donate" class="tile lift" style="background:#fff500;color:#1d1d1d"><svg class="ico" viewBox="0 0 48 48"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24Z"/></svg><h3 class="b">Donate</h3><p class="s">Give to the pack →</p></a>
+<a href="#portals" class="tile lift" style="background:#2b6786;color:#f6f6ed"><svg class="ico" viewBox="0 0 48 48"><rect x="10" y="7" width="28" height="36" rx="3"/><path d="M18 4h12v6H18zM16 21h16M16 29h16M16 37h9"/></svg><h3 class="b">Portals</h3><p class="s">Sign in →</p></a>
+</div>
+</section>
+
 <div class="toast s" role="status" aria-live="polite"></div>
 
 <footer class="site-footer" style="background:#f3f0ef;border-top:1px solid #e33529;padding:56px 36px 28px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
 <p class="b" style="margin:0;font-size:clamp(64px,8vw,106.67px);line-height:0.78;letter-spacing:-0.02em">UPMV<br>K9 Corps</p>
 <div class="s" style="display:flex;flex-direction:column;gap:12px;font-size:15.56px;line-height:1"><a href="#about">About</a><a href="#join">Volunteer</a><a href="#programs">Programs</a><a href="#events">Events</a></div>
-<div class="s" style="display:flex;flex-direction:column;gap:12px;font-size:15.56px;line-height:1"><a href="#portals">Portals</a><a href="#donate">Donate</a><a href="#support">Sponsors</a><a href="#support">Contact</a></div>
+<div class="s" style="display:flex;flex-direction:column;gap:12px;font-size:15.56px;line-height:1"><a href="#portals">Portals</a><a href="#donate">Donate</a><a href="#support">Sponsors</a><a href="#contact">Contact</a></div>
 <p class="s" style="margin:0;max-width:260px;font-size:13.33px;color:#b0241b">[Address]<br>[Email] · [Phone]</p>
 </div>
 <p class="s" style="margin:48px 0 0;padding-top:16px;border-top:1px solid rgba(227,53,41,0.3);font-size:11px;color:#b0241b">© 2026 UPMV K9 Corps · Site by Multiply Talents</p>
@@ -544,8 +610,17 @@ var REGISTER_LINKS = {
   'orientation': ''
 };
 
+// ===== Contact details =====
+// The email address that contact-form messages go to (also shown on the Contact page).
+var CONTACT_EMAIL = '';
+// Links to your social media pages. Leave empty to hide that button.
+var SOCIAL_LINKS = {
+  'Facebook': '',
+  'Instagram': ''
+};
+
 (function(){
-  var titles={top:'Home',about:'About',join:'Volunteer',programs:'Programs',events:'Events',portals:'Portals',support:'Support us',donate:'Donate'};
+  var titles={top:'Home',about:'About',join:'Volunteer',programs:'Programs',events:'Events',portals:'Portals',support:'Support us',donate:'Donate',contact:'Contact'};
   var navFor={donate:'support'};
   var toastEl=document.querySelector('.toast'),toastTimer;
   function toast(msg){
@@ -557,6 +632,32 @@ var REGISTER_LINKS = {
     var url=REGISTER_LINKS[a.dataset.register]||REGISTER_LINKS['default'];
     if(url){a.href=url;a.target='_blank';a.rel='noopener';}
     else a.addEventListener('click',function(e){e.preventDefault();toast('Registration opens soon. Check back here for the link.');});
+  });
+
+  // Contact page: fill in email and social links from the settings above
+  if(CONTACT_EMAIL) document.querySelectorAll('.contact-email').forEach(function(el){el.textContent=CONTACT_EMAIL;});
+  var socials=document.querySelectorAll('[data-social]'), names=Object.keys(SOCIAL_LINKS).filter(function(k){return SOCIAL_LINKS[k];});
+  if(names.length){
+    var wrap=socials[0].parentNode;wrap.innerHTML='';
+    names.forEach(function(k){var a=document.createElement('a');a.className='s social';a.href=SOCIAL_LINKS[k];a.target='_blank';a.rel='noopener';a.textContent=k+' ↗';wrap.appendChild(a);});
+  } else socials.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toast('Social links coming soon.');});});
+
+  var form=document.getElementById('contactForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var err=form.querySelector('.cform-err'), bad=[];
+    ['name','email','message'].forEach(function(n){
+      var f=form.elements[n], ok=f.value.trim()&&(n!=='email'||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()));
+      f.setAttribute('aria-invalid',ok?'false':'true'); if(!ok) bad.push(f);
+    });
+    if(bad.length){err.textContent=bad[0].name==='email'&&bad[0].value.trim()?'Please enter a valid email address.':'Please fill in your name, email and message.';bad[0].focus();return;}
+    err.textContent='';
+    if(!CONTACT_EMAIL){toast('Our contact email isn’t set up yet. Please call us instead.');return;}
+    var v=function(n){return form.elements[n].value.trim();};
+    var subject='['+v('topic')+'] Message from '+v('name');
+    var body=v('message')+'\n\n'+v('name')+'\n'+v('email');
+    location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    toast('Opening your email app…');
   });
 
   document.querySelectorAll('.copy').forEach(function(btn){
