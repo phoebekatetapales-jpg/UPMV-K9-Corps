@@ -122,6 +122,15 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 .lb-nav:hover,.lb-close:hover{background:#e33529;border-color:#e33529}
 @media (max-width:1000px){.gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}}
 @media (max-width:560px){.gal-grid{grid-auto-rows:150px;gap:10px}.gal-item .gal-empty{justify-content:flex-start;padding-top:22px}.gal-item .gal-empty .s{display:none}.gal-item .gal-cap .b{font-size:20px}.gal-item .gal-cap{padding:28px 12px 10px}.lightbox{padding:12px}.lb-nav{position:absolute;bottom:24px}.lb-prev{left:24px}.lb-next{right:24px}}
+.quotes{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.quote{margin:0;border-radius:14px;padding:36px 32px 28px;display:flex;flex-direction:column;gap:24px;box-shadow:rgba(176,36,27,0.15) -4px 6px 0}
+.quote .qmark{width:56px;height:42px}
+.quote blockquote{margin:0;flex:1;font-size:clamp(28px,2.4vw,36px);line-height:1}
+.quote figcaption{display:flex;align-items:center;gap:14px}
+.quote .avatar{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;font-family:Bayon,Impact,sans-serif;font-size:26px}
+.quote .who{display:block;font-size:24px;line-height:1}
+.quote .role{display:block;font-size:11px;opacity:0.85;margin-top:4px}
+@media (max-width:1000px){.quotes{grid-template-columns:1fr;max-width:640px}}
 .toast{position:fixed;left:50%;bottom:24px;z-index:10;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#1d1d1d;color:#f6f6ed;padding:14px 22px;border-radius:999px;font-size:13px;max-width:90vw;text-align:center;transition:opacity .25s,transform .25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.marquee-track,.ball,.hero-badge{animation:none}.lift{transition:none}}
@@ -304,10 +313,39 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 </div>
 </section>
 
+<!-- Home: testimonials. Replace each [placeholder] with a real quote, name and role (with the person's permission). Copy a <figure> block to add more. -->
+<section data-page="top" class="page" style="position:relative;background:#f4ced3;padding:112px 36px;min-height:0">
+<div aria-hidden="true" style="position:absolute;width:640px;height:640px;border-radius:50%;background:#f3c3cb;right:-220px;top:-220px"></div>
+<div style="position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px">
+<div>
+<p class="s kick">Testimonials</p>
+<h2 class="b" style="margin:0;font-size:clamp(64px,9vw,140px);line-height:0.78;letter-spacing:-0.02em">What the pack says</h2>
+</div>
+<p class="s" style="margin:0;max-width:360px;font-size:15.56px;color:#1d1d1d">Volunteers, handlers and partners on life in the Corps.</p>
+</div>
+<div class="quotes">
+<figure class="quote lift" style="background:#f6f6ed;color:#1d1d1d;transform:rotate(-1.5deg)">
+<svg class="qmark" viewBox="0 0 64 48" aria-hidden="true" style="fill:#e33529"><path d="M0 48V28C0 12 8 2 24 0l3 7C18 10 14 16 14 24h12v24Zm36 0V28C36 12 44 2 60 0l3 7c-9 3-13 9-13 17h12v24Z"/></svg>
+<blockquote class="b">[Testimonial quote from a volunteer]</blockquote>
+<figcaption><span class="avatar" style="background:#e33529;color:#f6f6ed" aria-hidden="true">V</span><span><span class="b who">[Name]</span><span class="s role">Volunteer · [Team]</span></span></figcaption>
+</figure>
+<figure class="quote lift" style="background:#2b6786;color:#f6f6ed;transform:rotate(1deg)">
+<svg class="qmark" viewBox="0 0 64 48" aria-hidden="true" style="fill:#fff500"><path d="M0 48V28C0 12 8 2 24 0l3 7C18 10 14 16 14 24h12v24Zm36 0V28C36 12 44 2 60 0l3 7c-9 3-13 9-13 17h12v24Z"/></svg>
+<blockquote class="b">[Testimonial quote from a K9 handler]</blockquote>
+<figcaption><span class="avatar" style="background:#fff500;color:#1d1d1d" aria-hidden="true">H</span><span><span class="b who">[Name] &amp; [Dog's name]</span><span class="s role">K9 handler</span></span></figcaption>
+</figure>
+<figure class="quote lift" style="background:#fff500;color:#1d1d1d;transform:rotate(-0.5deg)">
+<svg class="qmark" viewBox="0 0 64 48" aria-hidden="true" style="fill:#2b6786"><path d="M0 48V28C0 12 8 2 24 0l3 7C18 10 14 16 14 24h12v24Zm36 0V28C36 12 44 2 60 0l3 7c-9 3-13 9-13 17h12v24Z"/></svg>
+<blockquote class="b">[Testimonial quote from a partner or community member]</blockquote>
+<figcaption><span class="avatar" style="background:#2b6786;color:#f6f6ed" aria-hidden="true">P</span><span><span class="b who">[Name]</span><span class="s role">[Organisation] · Partner</span></span></figcaption>
+</figure>
+</div>
+</section>
+
 <!-- Home: call to action -->
 <section data-page="top" class="page" style="position:relative;background:#e33529;color:#f6f6ed;padding:120px 36px;text-align:center;min-height:0">
-<svg viewBox="0 0 100 100" width="120" height="120" aria-hidden="true" style="position:absolute;left:6%;top:48px;transform:rotate(-20deg);opacity:0.25"><g fill="#f6f6ed"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
-<svg viewBox="0 0 100 100" width="90" height="90" aria-hidden="true" style="position:absolute;right:8%;bottom:56px;transform:rotate(18deg);opacity:0.25"><g fill="#f6f6ed"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
+<svg class="paw" viewBox="0 0 100 100" width="120" height="120" aria-hidden="true" style="position:absolute;left:6%;top:48px;transform:rotate(-20deg);opacity:0.25"><g fill="#f6f6ed"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
+<svg class="paw" viewBox="0 0 100 100" width="90" height="90" aria-hidden="true" style="position:absolute;right:8%;bottom:56px;transform:rotate(18deg);opacity:0.25"><g fill="#f6f6ed"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
 <h2 class="b" style="position:relative;margin:0 0 24px;font-size:clamp(72px,12vw,190px);line-height:0.78;letter-spacing:-0.02em">Join the pack</h2>
 <p class="s" style="position:relative;margin:0 auto 44px;max-width:480px;font-size:15.56px">Volunteer with your dog, or help keep our teams trained and ready.</p>
 <div style="position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:14px">
