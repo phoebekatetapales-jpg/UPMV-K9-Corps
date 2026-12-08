@@ -75,6 +75,27 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 .cform-err{margin:0;font-size:12px;color:#b0241b;min-height:1em}
 .social{display:inline-block;border:2px solid #1d1d1d;color:#1d1d1d;border-radius:999px;padding:8px 14px 7px;font-size:12px}
 @media (max-width:900px){.contact-grid,.cform-row{grid-template-columns:1fr}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.faq-tools{display:flex;flex-direction:column;gap:18px;max-width:900px}
+.faq-search{display:flex;align-items:center;gap:12px;background:#f6f6ed;border-radius:999px;padding:6px 8px 6px 22px;color:#2b6786;box-shadow:rgba(43,103,134,0.18) -4px 6px 0}
+.faq-search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-family:'Helvetica Neue',Arial,sans-serif;font-size:17px;padding:12px 8px;color:#1d1d1d;outline:none}
+.faq-search:focus-within{outline:3px solid #2b6786}
+.faq-chips{display:flex;flex-wrap:wrap;gap:8px}
+.faq-chips button{cursor:pointer;border:2px solid #2b6786;background:transparent;color:#2b6786;border-radius:999px;padding:8px 14px 7px;font-size:12px}
+.faq-chips button.on{background:#2b6786;color:#f6f6ed}
+.faq-list{max-width:980px;display:flex;flex-direction:column;gap:48px}
+.faq-h{margin:0 0 16px;font-size:clamp(40px,4.5vw,64px);line-height:0.9}
+.faq{background:#f6f6ed;border-radius:14px;margin-bottom:12px;box-shadow:rgba(29,29,29,0.06) 0 2px 10px;transition:box-shadow .2s}
+.faq[open]{box-shadow:rgba(227,53,41,0.18) -4px 6px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 24px 18px;font-size:clamp(24px,2.4vw,32px);line-height:1;color:#1d1d1d}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#e33529;color:#f6f6ed;font-size:28px;line-height:1;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:3px solid #2b6786;border-radius:14px}
+.faq-a{padding:0 24px 22px;font-size:13px;color:#1d1d1d;max-width:720px}
+.faq-a p{margin:0 0 10px}.faq-a ol{margin:0 0 10px;padding-left:20px}.faq-a li{margin-bottom:6px}
+.faq-a a{border-bottom:2px solid currentColor}
+.faq-none{font-size:14px;color:#1d1d1d}
 .toast{position:fixed;left:50%;bottom:24px;z-index:10;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#1d1d1d;color:#f6f6ed;padding:14px 22px;border-radius:999px;font-size:13px;max-width:90vw;text-align:center;transition:opacity .25s,transform .25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.marquee-track,.ball,.hero-badge{animation:none}.lift{transition:none}}
@@ -123,7 +144,7 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 <header class="site-header" style="position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:18px 200px 18px 36px;background:#f3f3e9">
 <a href="#top" class="b" style="font-size:24px;line-height:0.85">UPMV<br>K9<br>Corps</a>
 <nav class="s site-nav" style="display:flex;flex-wrap:wrap;gap:40px;font-size:15.56px;line-height:1">
-<a href="#about">About</a><a href="#join">Volunteer</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#portals">Portals</a><a href="#support">Support us</a><a href="#contact">Contact</a>
+<a href="#about">About</a><a href="#join">Volunteer</a><a href="#programs">Programs</a><a href="#events">Events</a><a href="#portals">Portals</a><a href="#support">Support us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
 </nav>
 <a href="#join" class="s join-now" style="position:absolute;top:0;right:36px;background:#e33529;color:#f6f6ed;padding:22px 26px 18px;border-radius:0 0 14px 14px;font-size:15.56px;line-height:1">Join now</a>
 </header>
@@ -534,6 +555,71 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 </div>
 </section>
 
+<!-- ===================== FAQ (answers use only what the site already says; add more <details> blocks as needed) ===================== -->
+<section data-page="faq" class="page" style="position:relative;background:#afd8fb;color:#2b6786;padding:112px 36px 72px">
+<svg class="ball" viewBox="0 0 40 40" width="64" height="64" aria-hidden="true" style="position:absolute;top:72px;right:10%"><circle cx="20" cy="20" r="17" fill="#fff500" stroke="#1d1d1d" stroke-width="2"/><path d="M6 12 C 16 16, 16 26, 8 30 M34 10 C 24 15, 24 25, 33 30" fill="none" stroke="#fff" stroke-width="3"/></svg>
+<p class="s kick" style="position:relative">FAQ</p>
+<h2 class="b" style="position:relative;margin:0 0 28px;font-size:clamp(80px,15vw,230px);line-height:0.78;letter-spacing:-0.02em">Got questions?</h2>
+<p class="b" style="position:relative;margin:0 0 40px;max-width:900px;font-size:clamp(30px,3.2vw,46.67px);line-height:1;letter-spacing:-0.02em">Answers about joining, training, events and supporting the pack.</p>
+<div class="faq-tools" style="position:relative">
+<label class="faq-search"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" style="width:22px;height:22px"><circle cx="21" cy="21" r="13"/><path d="m31 31 11 11"/></svg><span class="sr">Search the FAQ</span><input type="search" id="faqSearch" placeholder="Search questions…" autocomplete="off"></label>
+<div class="faq-chips s" role="group" aria-label="Filter by topic">
+<button type="button" class="on" data-cat="all">All</button><button type="button" data-cat="about">About us</button><button type="button" data-cat="join">Volunteering</button><button type="button" data-cat="training">Training</button><button type="button" data-cat="events">Events</button><button type="button" data-cat="support">Supporting us</button><button type="button" data-cat="portals">Portals</button>
+</div>
+</div>
+</section>
+
+<section data-page="faq" class="page more" style="position:relative;background:#f3f3e9;padding:72px 36px 112px">
+<div class="faq-list">
+
+<div class="faq-cat" data-cat="about"><h3 class="b faq-h" style="color:#e33529">About us</h3>
+<details class="faq"><summary class="b">What is UPMV K9 Corps?</summary><div class="s faq-a"><p>UPMV K9 Corps is a volunteer organization of handlers and their dogs. We train, serve our community and stand ready when emergencies strike.</p><p><a href="#about">More about us →</a></p></div></details>
+<details class="faq"><summary class="b">What does the Corps do?</summary><div class="s faq-a"><p>Our work covers training, community service, disaster preparedness and emergency response. Behind that, we handle membership and screening, K9 care, certifications, readiness, incidents and deployment, community events and equipment.</p><p><a href="#programs">See all programs →</a></p></div></details>
+</div>
+
+<div class="faq-cat" data-cat="join"><h3 class="b faq-h" style="color:#2b6786">Volunteering</h3>
+<details class="faq"><summary class="b">How do I become a volunteer?</summary><div class="s faq-a"><p>There are four steps:</p><ol><li><strong>Apply online.</strong> Fill in the membership application.</li><li><strong>Get screened.</strong> Our team reviews your application and contacts you for the next steps.</li><li><strong>Train together.</strong> Join sessions with your K9 and track your progress in the portal.</li><li><strong>Certify and serve.</strong> Earn your certification and get ready for deployment.</li></ol><p><a href="#join">How to join →</a></p></div></details>
+<details class="faq"><summary class="b">Is there a paper form?</summary><div class="s faq-a"><p>No. The membership application is online. No paper forms.</p></div></details>
+<details class="faq"><summary class="b">What happens after I apply?</summary><div class="s faq-a"><p>Our team reviews your application and contacts you for the next steps.</p></div></details>
+<details class="faq"><summary class="b">Is there an orientation for new volunteers?</summary><div class="s faq-a"><p>Yes. We hold new volunteer orientations. Check the Events page for the next date and register there.</p><p><a href="#events">Upcoming events →</a></p></div></details>
+</div>
+
+<div class="faq-cat" data-cat="training"><h3 class="b faq-h" style="color:#693413">Training and certification</h3>
+<details class="faq"><summary class="b">How does training work?</summary><div class="s faq-a"><p>Training runs as scheduled sessions, and progress is tracked for every member. You join sessions with your K9 and follow your progress in the volunteer portal.</p></div></details>
+<details class="faq"><summary class="b">How do certifications work?</summary><div class="s faq-a"><p>Members earn certification to get ready for deployment. In the portal you can see which certifications are current and which are due to renew.</p></div></details>
+<details class="faq"><summary class="b">How is my dog's health tracked?</summary><div class="s faq-a"><p>Each dog has a profile with vet visits and health history, which handlers can see in the K9 handler portal.</p></div></details>
+</div>
+
+<div class="faq-cat" data-cat="events"><h3 class="b faq-h" style="color:#e33529">Events</h3>
+<details class="faq"><summary class="b">What kind of events do you hold?</summary><div class="s faq-a"><p>Community activities and drills, including community K9 demo days, disaster preparedness drills and new volunteer orientations.</p></div></details>
+<details class="faq"><summary class="b">How do I register for an event?</summary><div class="s faq-a"><p>Go to the Events page and click <strong>Register</strong> next to the event you want to attend.</p><p><a href="#events">Upcoming events →</a></p></div></details>
+</div>
+
+<div class="faq-cat" data-cat="support"><h3 class="b faq-h" style="color:#2b6786">Supporting us</h3>
+<details class="faq"><summary class="b">How can I support the Corps?</summary><div class="s faq-a"><p>You can donate, become a sponsor or partner with us. Partners, donors and sponsors keep our dogs trained, our gear ready and our volunteers in the field.</p><p><a href="#support">Ways to support →</a></p></div></details>
+<details class="faq"><summary class="b">How do I donate?</summary><div class="s faq-a"><p>The Donate page lists how to give, by GCash, bank transfer or PayPal, with buttons to copy the details.</p><p><a href="#donate">Donate →</a></p></div></details>
+<details class="faq"><summary class="b">What should I do after donating?</summary><div class="s faq-a"><p>Send your name and reference number to us so we can thank you. You can reach us through the Contact page.</p><p><a href="#contact">Contact us →</a></p></div></details>
+</div>
+
+<div class="faq-cat" data-cat="portals"><h3 class="b faq-h" style="color:#693413">Portals</h3>
+<details class="faq"><summary class="b">What are the portals for?</summary><div class="s faq-a"><p>There are three portals. <strong>Volunteers</strong> see training, events and deployment status. <strong>K9 handlers</strong> see K9 profiles, health records and certifications. <strong>Administrators</strong> handle screening, resources, partners and reports.</p><p><a href="#portals">Go to portals →</a></p></div></details>
+<details class="faq"><summary class="b">How do I sign in to a portal?</summary><div class="s faq-a"><p>Go to the Portals page and choose yours. The portals are a demo preview right now, so you can look around without signing in.</p><p><a href="#portals">Go to portals →</a></p></div></details>
+</div>
+
+<p class="s faq-none" hidden>No questions match your search. Try another word, or <a href="#contact">ask us directly</a>.</p>
+</div>
+</section>
+
+<section data-page="faq" class="page more cta-band">
+<svg class="paw" viewBox="0 0 100 100" width="120" height="120" aria-hidden="true" style="left:6%;top:48px;transform:rotate(-20deg)"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="22" cy="40" rx="9" ry="12"/><ellipse cx="40" cy="24" rx="9" ry="12"/><ellipse cx="60" cy="24" rx="9" ry="12"/><ellipse cx="78" cy="40" rx="9" ry="12"/></g></svg>
+<h2 class="b">Still have questions?</h2>
+<p class="s">Send us a message through the Contact page.</p>
+<div class="cta-row">
+<a href="#contact" class="b pill" style="background:#f6f6ed;color:#e33529;transform:rotate(-3deg)">Contact us •</a>
+<a href="#join" class="b pill" style="border:2px solid #f6f6ed;color:#f6f6ed">Become a volunteer •</a>
+</div>
+</section>
+
 <!-- ===================== CONTACT (set CONTACT_EMAIL in the script at the bottom; replace [placeholders]) ===================== -->
 <section data-page="contact" class="page" style="position:relative;background:#f4ced3;padding:112px 36px">
 <div aria-hidden="true" style="position:absolute;width:760px;height:760px;border-radius:50%;background:#f3c3cb;right:-260px;top:-220px"></div>
@@ -593,7 +679,7 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
 <p class="b" style="margin:0;font-size:clamp(64px,8vw,106.67px);line-height:0.78;letter-spacing:-0.02em">UPMV<br>K9 Corps</p>
 <div class="s" style="display:flex;flex-direction:column;gap:12px;font-size:15.56px;line-height:1"><a href="#about">About</a><a href="#join">Volunteer</a><a href="#programs">Programs</a><a href="#events">Events</a></div>
-<div class="s" style="display:flex;flex-direction:column;gap:12px;font-size:15.56px;line-height:1"><a href="#portals">Portals</a><a href="#donate">Donate</a><a href="#support">Sponsors</a><a href="#contact">Contact</a></div>
+<div class="s" style="display:flex;flex-direction:column;gap:12px;font-size:15.56px;line-height:1"><a href="#portals">Portals</a><a href="#donate">Donate</a><a href="#support">Sponsors</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 <p class="s" style="margin:0;max-width:260px;font-size:13.33px;color:#b0241b">[Address]<br>[Email] · [Phone]</p>
 </div>
 <p class="s" style="margin:48px 0 0;padding-top:16px;border-top:1px solid rgba(227,53,41,0.3);font-size:11px;color:#b0241b">© 2026 UPMV K9 Corps · Site by Multiply Talents</p>
@@ -620,7 +706,7 @@ var SOCIAL_LINKS = {
 };
 
 (function(){
-  var titles={top:'Home',about:'About',join:'Volunteer',programs:'Programs',events:'Events',portals:'Portals',support:'Support us',donate:'Donate',contact:'Contact'};
+  var titles={top:'Home',about:'About',join:'Volunteer',programs:'Programs',events:'Events',portals:'Portals',support:'Support us',donate:'Donate',contact:'Contact',faq:'FAQ'};
   var navFor={donate:'support'};
   var toastEl=document.querySelector('.toast'),toastTimer;
   function toast(msg){
@@ -641,6 +727,30 @@ var SOCIAL_LINKS = {
     var wrap=socials[0].parentNode;wrap.innerHTML='';
     names.forEach(function(k){var a=document.createElement('a');a.className='s social';a.href=SOCIAL_LINKS[k];a.target='_blank';a.rel='noopener';a.textContent=k+' ↗';wrap.appendChild(a);});
   } else socials.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();toast('Social links coming soon.');});});
+
+  // FAQ: search box and topic filters
+  var faqSearch=document.getElementById('faqSearch'), faqCat='all';
+  function filterFaq(){
+    var term=faqSearch.value.trim().toLowerCase(), any=false;
+    document.querySelectorAll('.faq-cat').forEach(function(cat){
+      var inCat=faqCat==='all'||cat.dataset.cat===faqCat, shown=0;
+      cat.querySelectorAll('.faq').forEach(function(q){
+        var hit=inCat&&(!term||q.textContent.toLowerCase().indexOf(term)>-1);
+        q.hidden=!hit; if(hit) shown++;
+        if(term&&hit&&q.querySelector('.faq-a').textContent.toLowerCase().indexOf(term)>-1) q.open=true;
+      });
+      cat.hidden=!shown; if(shown) any=true;
+    });
+    document.querySelector('.faq-none').hidden=any;
+  }
+  faqSearch.addEventListener('input',filterFaq);
+  document.querySelectorAll('.faq-chips button').forEach(function(b){
+    b.addEventListener('click',function(){
+      faqCat=b.dataset.cat;
+      document.querySelectorAll('.faq-chips button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
+      filterFaq();
+    });
+  });
 
   var form=document.getElementById('contactForm');
   form.addEventListener('submit',function(e){
