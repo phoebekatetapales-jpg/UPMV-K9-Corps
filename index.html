@@ -58,6 +58,13 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 .ticket{display:flex;flex-wrap:wrap;align-items:stretch;background:#f6f6ed;border-radius:14px;overflow:hidden;box-shadow:rgba(176,36,27,0.15) -4px 6px 0}
 .ticket .date{flex:0 0 170px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:#e33529;color:#f6f6ed;padding:28px 16px;border-right:3px dashed #f4ced3}
 .ticket .body{flex:1 1 300px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:28px 32px}
+.pay-row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding-top:14px;border-top:1px solid currentColor}
+.pay-row .lbl{grid-column:1/-1;font-size:11px;opacity:0.8}
+.pay-row .val{font-size:30px;line-height:1;overflow-wrap:anywhere}
+.copy{cursor:pointer;background:transparent;color:inherit;border:2px solid currentColor;border-radius:999px;padding:8px 14px 7px;font-size:11px}
+.copy:hover{background:rgba(255,255,255,0.25)}
+.toast{position:fixed;left:50%;bottom:24px;z-index:10;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#1d1d1d;color:#f6f6ed;padding:14px 22px;border-radius:999px;font-size:13px;max-width:90vw;text-align:center;transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.marquee-track,.ball,.hero-badge{animation:none}.lift{transition:none}}
 @media (max-width:720px){
   .page.marquee{padding:16px 0 12px!important}
@@ -128,7 +135,7 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 <h1 class="b" style="margin:0;text-align:right;font-size:clamp(56px,10vw,160px);line-height:0.78;letter-spacing:-0.02em">Strengthening<br>community resilience</h1>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:40px">
 <p class="s" style="margin:0;max-width:420px;font-size:15.56px;color:#1d1d1d">Volunteers and K9 teams training together for community service and emergency response.</p>
-<a href="#support" class="b" style="border:2px solid #e33529;border-radius:166.67px;padding:14px 28px 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Donate •</a>
+<a href="#donate" class="b" style="border:2px solid #e33529;border-radius:166.67px;padding:14px 28px 10px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Donate •</a>
 </div>
 </section>
 
@@ -244,7 +251,7 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 <p class="s" style="position:relative;margin:0 auto 44px;max-width:480px;font-size:15.56px">Volunteer with your dog, or help keep our teams trained and ready.</p>
 <div style="position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:14px">
 <a href="#join" class="b" style="background:#f6f6ed;color:#e33529;border-radius:166.67px;padding:18px 32px 14px;font-size:33.33px;line-height:1;letter-spacing:-0.67px;transform:rotate(-3deg)">Become a volunteer •</a>
-<a href="#support" class="b" style="border:2px solid #f6f6ed;color:#f6f6ed;border-radius:166.67px;padding:16px 30px 12px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Donate •</a>
+<a href="#donate" class="b" style="border:2px solid #f6f6ed;color:#f6f6ed;border-radius:166.67px;padding:16px 30px 12px;font-size:33.33px;line-height:1;letter-spacing:-0.67px">Donate •</a>
 </div>
 </section>
 
@@ -432,9 +439,9 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 <p class="s kick">Events</p>
 <h2 class="b" style="margin:0 0 56px;font-size:clamp(80px,14vw,206px);line-height:0.78;letter-spacing:-0.02em">Upcoming events</h2>
 <div style="display:flex;flex-direction:column;gap:24px">
-<div class="ticket lift" style="transform:rotate(-0.6deg)"><div class="date"><svg class="ico" viewBox="0 0 48 48" style="width:36px;height:36px"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 19h36M16 5v8M32 5v8"/></svg><span class="b" style="font-size:34px;line-height:1">[Date]</span></div><div class="body"><div><span class="s" style="display:inline-block;background:#fff500;color:#1d1d1d;border-radius:999px;padding:6px 12px 5px;font-size:11px;margin-bottom:12px">Demo</span><span class="b" style="display:block;font-size:46.67px;line-height:1">Community K9 demo day</span></div><a href="#events" class="b pill" style="background:#e33529;color:#f6f6ed;padding:12px 24px 8px;font-size:26px">Register •</a></div></div>
-<div class="ticket lift" style="transform:rotate(0.4deg)"><div class="date" style="background:#2b6786"><svg class="ico" viewBox="0 0 48 48" style="width:36px;height:36px"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 19h36M16 5v8M32 5v8"/></svg><span class="b" style="font-size:34px;line-height:1">[Date]</span></div><div class="body"><div><span class="s" style="display:inline-block;background:#afd8fb;color:#2b6786;border-radius:999px;padding:6px 12px 5px;font-size:11px;margin-bottom:12px">Drill</span><span class="b" style="display:block;font-size:46.67px;line-height:1">Disaster preparedness drill</span></div><a href="#events" class="b pill" style="background:#e33529;color:#f6f6ed;padding:12px 24px 8px;font-size:26px">Register •</a></div></div>
-<div class="ticket lift" style="transform:rotate(-0.3deg)"><div class="date" style="background:#693413"><svg class="ico" viewBox="0 0 48 48" style="width:36px;height:36px"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 19h36M16 5v8M32 5v8"/></svg><span class="b" style="font-size:34px;line-height:1">[Date]</span></div><div class="body"><div><span class="s" style="display:inline-block;background:#f4ced3;color:#e33529;border-radius:999px;padding:6px 12px 5px;font-size:11px;margin-bottom:12px">Orientation</span><span class="b" style="display:block;font-size:46.67px;line-height:1">New volunteer orientation</span></div><a href="#events" class="b pill" style="background:#e33529;color:#f6f6ed;padding:12px 24px 8px;font-size:26px">Register •</a></div></div>
+<div class="ticket lift" style="transform:rotate(-0.6deg)"><div class="date"><svg class="ico" viewBox="0 0 48 48" style="width:36px;height:36px"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 19h36M16 5v8M32 5v8"/></svg><span class="b" style="font-size:34px;line-height:1">[Date]</span></div><div class="body"><div><span class="s" style="display:inline-block;background:#fff500;color:#1d1d1d;border-radius:999px;padding:6px 12px 5px;font-size:11px;margin-bottom:12px">Demo</span><span class="b" style="display:block;font-size:46.67px;line-height:1">Community K9 demo day</span></div><a href="#events" data-register="demo-day" class="b pill" style="background:#e33529;color:#f6f6ed;padding:12px 24px 8px;font-size:26px">Register •</a></div></div>
+<div class="ticket lift" style="transform:rotate(0.4deg)"><div class="date" style="background:#2b6786"><svg class="ico" viewBox="0 0 48 48" style="width:36px;height:36px"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 19h36M16 5v8M32 5v8"/></svg><span class="b" style="font-size:34px;line-height:1">[Date]</span></div><div class="body"><div><span class="s" style="display:inline-block;background:#afd8fb;color:#2b6786;border-radius:999px;padding:6px 12px 5px;font-size:11px;margin-bottom:12px">Drill</span><span class="b" style="display:block;font-size:46.67px;line-height:1">Disaster preparedness drill</span></div><a href="#events" data-register="drill" class="b pill" style="background:#e33529;color:#f6f6ed;padding:12px 24px 8px;font-size:26px">Register •</a></div></div>
+<div class="ticket lift" style="transform:rotate(-0.3deg)"><div class="date" style="background:#693413"><svg class="ico" viewBox="0 0 48 48" style="width:36px;height:36px"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 19h36M16 5v8M32 5v8"/></svg><span class="b" style="font-size:34px;line-height:1">[Date]</span></div><div class="body"><div><span class="s" style="display:inline-block;background:#f4ced3;color:#e33529;border-radius:999px;padding:6px 12px 5px;font-size:11px;margin-bottom:12px">Orientation</span><span class="b" style="display:block;font-size:46.67px;line-height:1">New volunteer orientation</span></div><a href="#events" data-register="orientation" class="b pill" style="background:#e33529;color:#f6f6ed;padding:12px 24px 8px;font-size:26px">Register •</a></div></div>
 </div>
 </div>
 </section>
@@ -463,7 +470,7 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 <h2 class="b" style="position:relative;margin:0 0 32px;font-size:clamp(80px,17vw,262px);line-height:0.78;letter-spacing:-0.02em">Back the pack</h2>
 <p class="b" style="position:relative;margin:0 0 64px;max-width:1000px;font-size:clamp(30px,3.2vw,46.67px);line-height:1;letter-spacing:-0.02em">Partners, donors and sponsors keep our dogs trained, our gear ready and our volunteers in the field.</p>
 <div class="grid3" style="position:relative">
-<a href="#support" class="tile lift" style="justify-content:space-between;gap:40px;min-height:300px;background:#e33529;color:#f6f6ed;transform:rotate(-1.5deg)"><svg class="ico" viewBox="0 0 48 48" style="width:64px;height:64px"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24Z"/></svg><span><span class="b" style="display:block;font-size:64px;line-height:0.85;margin-bottom:12px">Donate</span><span class="s" style="font-size:13.33px">Help keep our dogs trained →</span></span></a>
+<a href="#donate" class="tile lift" style="justify-content:space-between;gap:40px;min-height:300px;background:#e33529;color:#f6f6ed;transform:rotate(-1.5deg)"><svg class="ico" viewBox="0 0 48 48" style="width:64px;height:64px"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24Z"/></svg><span><span class="b" style="display:block;font-size:64px;line-height:0.85;margin-bottom:12px">Donate</span><span class="s" style="font-size:13.33px">Help keep our dogs trained →</span></span></a>
 <a href="#support" class="tile lift" style="justify-content:space-between;gap:40px;min-height:300px;background:#fff500;color:#1d1d1d;transform:rotate(1deg)"><svg class="ico" viewBox="0 0 48 48" style="width:64px;height:64px"><path d="m24 5 5.6 12.3 13.4 1.4-10 9 2.8 13.3L24 34.3 12.2 41l2.8-13.3-10-9 13.4-1.4Z"/></svg><span><span class="b" style="display:block;font-size:64px;line-height:0.85;margin-bottom:12px">Become a sponsor</span><span class="s" style="font-size:13.33px">Help keep our gear ready →</span></span></a>
 <a href="#support" class="tile lift" style="justify-content:space-between;gap:40px;min-height:300px;background:#2b6786;color:#f6f6ed;transform:rotate(-0.5deg)"><svg class="ico" viewBox="0 0 48 48" style="width:64px;height:64px"><circle cx="17" cy="24" r="11"/><circle cx="31" cy="24" r="11"/></svg><span><span class="b" style="display:block;font-size:64px;line-height:0.85;margin-bottom:12px">Partner with us</span><span class="s" style="font-size:13.33px">Help keep our volunteers in the field →</span></span></a>
 </div>
@@ -476,24 +483,104 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 </div>
 </section>
 
+<!-- ===================== DONATE (replace the [placeholders] with your real details) ===================== -->
+<section data-page="donate" class="page" style="position:relative;background:#f3f3e9;padding:112px 36px">
+<svg viewBox="0 0 48 48" width="150" height="150" aria-hidden="true" style="position:absolute;right:6%;top:90px;transform:rotate(12deg);fill:#f0b5be"><path d="M24 41S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24Z"/></svg>
+<p class="s kick" style="position:relative"><a href="#support">Support us</a> / Donate</p>
+<h2 class="b" style="position:relative;margin:0 0 32px;font-size:clamp(80px,15vw,230px);line-height:0.78;letter-spacing:-0.02em">Give to the pack</h2>
+<p class="b" style="position:relative;margin:0 0 64px;max-width:1000px;font-size:clamp(30px,3.2vw,46.67px);line-height:1;letter-spacing:-0.02em">Your gift keeps our dogs trained, our gear ready and our volunteers in the field.</p>
+<div class="grid3" style="position:relative">
+<div class="tile" style="background:#2b6786;color:#f6f6ed;transform:rotate(-1deg)">
+<svg class="ico" viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4"/><path d="M21 38h6"/></svg>
+<h3 class="b">GCash</h3>
+<div class="pay-row"><span class="s lbl">Account name</span><span class="b val">[Account name]</span><button type="button" class="copy s">Copy</button></div>
+<div class="pay-row"><span class="s lbl">GCash number</span><span class="b val">[GCash number]</span><button type="button" class="copy s">Copy</button></div>
+</div>
+<div class="tile" style="background:#e33529;color:#f6f6ed;transform:rotate(0.8deg)">
+<svg class="ico" viewBox="0 0 48 48"><path d="M5 18 24 6l19 12M8 18v18M18 18v18M30 18v18M40 18v18M4 42h40"/></svg>
+<h3 class="b">Bank transfer</h3>
+<div class="pay-row"><span class="s lbl">Bank</span><span class="b val">[Bank name]</span><button type="button" class="copy s">Copy</button></div>
+<div class="pay-row"><span class="s lbl">Account name</span><span class="b val">[Account name]</span><button type="button" class="copy s">Copy</button></div>
+<div class="pay-row"><span class="s lbl">Account number</span><span class="b val">[Account number]</span><button type="button" class="copy s">Copy</button></div>
+</div>
+<div class="tile" style="background:#fff500;color:#1d1d1d;transform:rotate(-0.5deg)">
+<svg class="ico" viewBox="0 0 48 48"><rect x="4" y="11" width="40" height="28" rx="4"/><path d="M4 19h40M11 31h8"/></svg>
+<h3 class="b">PayPal</h3>
+<div class="pay-row"><span class="s lbl">PayPal email</span><span class="b val">[PayPal email]</span><button type="button" class="copy s">Copy</button></div>
+</div>
+</div>
+</section>
+
+<section data-page="donate" class="page more" style="position:relative;background:#f4ced3;padding:80px 36px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px">
+<div style="max-width:640px">
+<h2 class="b" style="margin:0 0 16px;font-size:clamp(56px,7vw,110px);line-height:0.8;letter-spacing:-0.02em">Let us know</h2>
+<p class="s" style="margin:0;font-size:15.56px;color:#1d1d1d">After you give, send your name and reference number to [Email] so we can thank you.</p>
+</div>
+<a href="#support" class="b pill lift" style="background:#e33529;color:#f6f6ed;transform:rotate(-3deg)">Other ways to help •</a>
+</div>
+</section>
+
+<div class="toast s" role="status" aria-live="polite"></div>
+
 <footer class="site-footer" style="background:#f3f0ef;border-top:1px solid #e33529;padding:56px 36px 28px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
 <p class="b" style="margin:0;font-size:clamp(64px,8vw,106.67px);line-height:0.78;letter-spacing:-0.02em">UPMV<br>K9 Corps</p>
 <div class="s" style="display:flex;flex-direction:column;gap:12px;font-size:15.56px;line-height:1"><a href="#about">About</a><a href="#join">Volunteer</a><a href="#programs">Programs</a><a href="#events">Events</a></div>
-<div class="s" style="display:flex;flex-direction:column;gap:12px;font-size:15.56px;line-height:1"><a href="#portals">Portals</a><a href="#support">Donate</a><a href="#support">Sponsors</a><a href="#support">Contact</a></div>
+<div class="s" style="display:flex;flex-direction:column;gap:12px;font-size:15.56px;line-height:1"><a href="#portals">Portals</a><a href="#donate">Donate</a><a href="#support">Sponsors</a><a href="#support">Contact</a></div>
 <p class="s" style="margin:0;max-width:260px;font-size:13.33px;color:#b0241b">[Address]<br>[Email] · [Phone]</p>
 </div>
 <p class="s" style="margin:48px 0 0;padding-top:16px;border-top:1px solid rgba(227,53,41,0.3);font-size:11px;color:#b0241b">© 2026 UPMV K9 Corps · Site by Multiply Talents</p>
 </footer>
 </div>
 <script>
+// ===== Event registration links =====
+// Paste your Google Form link between the quotes. Use "default" for one form for every
+// event, or give an event its own form. Until a link is added, Register shows "opens soon".
+var REGISTER_LINKS = {
+  'default': '',
+  'demo-day': '',
+  'drill': '',
+  'orientation': ''
+};
+
 (function(){
-  var titles={top:'Home',about:'About',join:'Volunteer',programs:'Programs',events:'Events',portals:'Portals',support:'Support us'};
+  var titles={top:'Home',about:'About',join:'Volunteer',programs:'Programs',events:'Events',portals:'Portals',support:'Support us',donate:'Donate'};
+  var navFor={donate:'support'};
+  var toastEl=document.querySelector('.toast'),toastTimer;
+  function toast(msg){
+    toastEl.textContent=msg;toastEl.classList.add('show');
+    clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('show');},3200);
+  }
+
+  document.querySelectorAll('[data-register]').forEach(function(a){
+    var url=REGISTER_LINKS[a.dataset.register]||REGISTER_LINKS['default'];
+    if(url){a.href=url;a.target='_blank';a.rel='noopener';}
+    else a.addEventListener('click',function(e){e.preventDefault();toast('Registration opens soon. Check back here for the link.');});
+  });
+
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=btn.closest('.pay-row').querySelector('.val').textContent.trim();
+      var done=function(){toast('Copied: '+text);btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy';},1800);};
+      var fallback=function(){
+        var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';
+        document.body.appendChild(t);t.select();
+        var ok=false;try{ok=document.execCommand('copy');}catch(err){}
+        t.remove();
+        if(ok) done(); else toast('Couldn’t copy. Please copy it by hand.');
+      };
+      if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(text).then(done,fallback);
+      else fallback();
+    });
+  });
+
   function show(){
     var id=location.hash.slice(1);
     if(!titles[id]) id='top';
     document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('active',s.dataset.page===id);});
-    document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+id);});
+    var navId=navFor[id]||id;
+    document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+navId);});
     document.title=(id==='top'?'':titles[id]+' · ')+'UPMV K9 Corps';
     window.scrollTo(0,0);
   }
