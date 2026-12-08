@@ -16,7 +16,8 @@ body{margin:0;background:#f3f3e9}
 .b{font-family:Bayon,'Bebas Neue',Oswald,Impact,sans-serif;font-weight:400;text-transform:uppercase}
 .s{font-family:'Neue Montreal','Helvetica Neue',Arial,sans-serif;font-weight:500;text-transform:uppercase;line-height:1.35;letter-spacing:0}
 a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
-.site-header{z-index:2}
+.site-header{position:sticky!important;top:0;z-index:15;transition:box-shadow .2s}
+.site-header.scrolled{box-shadow:rgba(29,29,29,0.12) 0 4px 16px}
 .page{overflow:hidden}
 .lift{transition:transform .25s ease,box-shadow .25s ease}
 .lift:hover{transform:translateY(-8px) rotate(0deg)!important;box-shadow:rgba(29,29,29,0.18) 0 14px 28px}
@@ -141,7 +142,9 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
   .pack-card figcaption .b{font-size:24px}
   .hero-badge{animation:none}
   .site-header{padding:14px 20px!important;gap:16px!important}
-  .site-nav{width:100%;gap:14px 20px!important;font-size:14px!important}
+  .site-nav{width:100%;flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;gap:22px!important;font-size:14px!important;padding:4px 48px 8px 0;margin-bottom:-8px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .site-nav::-webkit-scrollbar{display:none}
+  .site-header{gap:10px!important}
   .join-now{right:20px!important;padding:16px 18px 12px!important;font-size:14px!important}
   .page{padding-left:20px!important;padding-right:20px!important;padding-top:56px!important;padding-bottom:72px!important;min-height:0}
   .page.hero{padding-top:24px!important}
@@ -174,7 +177,7 @@ a{color:#e33529;text-decoration:none}a:hover{color:#b0241b}
 </style>
 </head>
 <body>
-<div style="width:100%;overflow:hidden;color:#e33529">
+<div style="width:100%;overflow:hidden;overflow:clip;color:#e33529">
 
 <header class="site-header" style="position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:18px 200px 18px 36px;background:#f3f3e9">
 <a href="#top" class="b" style="font-size:24px;line-height:0.85">UPMV<br>K9<br>Corps</a>
@@ -952,8 +955,12 @@ var GALLERY_PHOTOS = [
     document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+navId);});
     document.title=(id==='top'?'':titles[id]+' · ')+'UPMV K9 Corps';
     window.scrollTo(0,0);
+    var nav=document.querySelector(".site-nav"),on=nav.querySelector("a.active");
+    nav.scrollLeft=on?(on.offsetLeft-nav.offsetLeft)-nav.clientWidth/2+on.offsetWidth/2:0;
   }
-  window.addEventListener('hashchange',show);
+  var hdr=document.querySelector(".site-header");
+  window.addEventListener("scroll",function(){hdr.classList.toggle("scrolled",window.scrollY>4);},{passive:true});
+  window.addEventListener("hashchange",show);
   show();
 })();
 </script>
